@@ -1,0 +1,20 @@
+{
+  "activityId": "7510",
+  "module": 1,
+  "video": {
+    "provider": "youtube",
+    "id": "dQw4w9WgXcQ",
+    "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "title": "Mind Matters - Growth Mindset"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "text": "How should a growth mindset view failure?",
+      "options": ["As proof to stop", "As feedback for improvement", "As someone else's fault", "As permanent"],
+      "correct": [1],
+      "explanation": "Failure provides feedback that supports learning and improvement.",
+      "marks": 1
+    }
+  ]
+}

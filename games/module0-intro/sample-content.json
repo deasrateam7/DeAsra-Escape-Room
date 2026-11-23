@@ -1,0 +1,20 @@
+{
+  "activityId": "7500",
+  "module": 0,
+  "video": {
+    "provider": "vimeo",
+    "id": "76979871",
+    "url": "https://vimeo.com/76979871",
+    "title": "Introduction - Entrepreneurial Mindset"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "text": "What is an entrepreneurial mindset?",
+      "options": ["Waiting for instructions", "Turning problems into opportunities", "Avoiding risk", "Following every trend"],
+      "correct": [1],
+      "explanation": "Entrepreneurial thinking identifies and acts on opportunities.",
+      "marks": 1
+    }
+  ]
+}

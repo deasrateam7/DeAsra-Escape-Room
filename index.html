@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inspire.LIFE Escape Room Journey</title>
+  <link rel="stylesheet" href="hub/experience.css">
+</head>
+<body>
+  <section id="screen-lobby" class="journey-screen" aria-label="Main lobby">
+    <div class="lobby-chrome top">
+      <div class="wood-plate visually-hidden" aria-live="polite">
+        <small id="scene-kicker">Central Lobby</small>
+        <strong id="scene-title">Choose a door</strong>
+        <small id="progress-line"></small>
+      </div>
+      <div class="chrome-actions">
+        <button id="scene-prev" class="journey-btn ghost" type="button" aria-label="Previous hall">Previous</button>
+        <button id="scene-next" class="journey-btn ghost" type="button" aria-label="Next hall">Next</button>
+        <button id="open-map" class="journey-btn" type="button">Building Map</button>
+      </div>
+    </div>
+    <div class="corridor-stage">
+      <div id="corridor-frame" class="corridor-frame">
+        <img class="scene is-on" src="Lobby/assets/doors-growth.png" alt="Discipline, relationship management, and personal money management doors">
+        <img class="scene" src="Lobby/assets/doors-future.png" alt="Analytical skills, AI in productivity, and gig working doors">
+        <img class="scene" src="Lobby/assets/doors-specialized.png" alt="Mindset, Financial Vault, Personal Branding, and Problem Solving doors">
+        <div id="door-layer" class="door-layer"></div>
+      </div>
+    </div>
+    <div class="lobby-chrome bottom">
+      <div id="active-room-note" class="wood-plate visually-hidden"></div>
+      <small id="lobby-progress" class="visually-hidden"></small>
+    </div>
+  </section>
+
+  <section id="screen-map" class="journey-screen" aria-label="Building map">
+    <div class="map-frame">
+      <img src="Lobby/assets/building_map_parchment.jpg" alt="deAsra building blueprint">
+      <button id="close-map" class="map-close journey-btn ghost" type="button">Close map</button>
+      <button class="map-zone zone-introduction" type="button" data-room-id="introduction" aria-label="Module 0 — Introduction"></button>
+      <button class="map-zone zone-mindset" type="button" data-room-id="mindset" aria-label="Module 1 — Mindset"></button>
+      <button class="map-zone zone-museum" type="button" data-room-id="money" aria-label="Module 2 — Museum of Lost Fortunes"></button>
+      <button class="map-zone zone-branding" type="button" data-room-id="branding" aria-label="Module 4 — Personal Branding"></button>
+      <button class="map-zone zone-vault" type="button" data-room-id="cashflow" aria-label="Module 3 — Financial Vault"></button>
+      <button class="map-zone zone-trust" type="button" data-room-id="relationship" aria-label="Module 5 — Trust Network"></button>
+      <button class="map-zone zone-startup" type="button" data-room-id="problem-solving" aria-label="Module 6 — Broken Startup"></button>
+    </div>
+  </section>
+
+  <section id="screen-play" class="journey-screen is-active" aria-label="Room in play">
+    <div class="play-bar">
+      <div>
+        <h2 id="play-title">Introduction</h2>
+        <small id="play-note"></small>
+      </div>
+      <button id="return-lobby" class="journey-btn" type="button" hidden>Return to Lobby</button>
+    </div>
+    <div id="play-error" class="play-error" role="status"></div>
+    <iframe id="room-frame" title="Course room"></iframe>
+  </section>
+
+  <section id="screen-complete" class="journey-screen" aria-label="Course completion">
+    <div class="complete-wrap">
+      <div class="badge-seal" aria-hidden="true">♛</div>
+      <p class="intro-kicker">Course complete</p>
+      <h1>The house is yours</h1>
+      <p>All seven game rooms are complete.</p>
+      <div class="stat-row">
+        <div><strong id="complete-count">0</strong><span>Rooms completed</span></div>
+        <div><strong id="complete-total">0</strong><span>Required rooms</span></div>
+        <div><strong id="complete-percent">0%</strong><span>Overall completion</span></div>
+      </div>
+      <ul id="complete-list" class="room-list"></ul>
+      <button id="complete-return" class="journey-btn" type="button">Return to Lobby</button>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="hub/rooms.js"></script>
+  <script src="hub/experience.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Brand Carnival | Personal Branding Experience</title>
+
+  <!-- Typography: Luxury Carnival Display & Serif Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            carnival: {
+              burgundy: '#4A0E17',
+              emerald: '#064E3B',
+              purple: '#2E1065',
+              navy: '#0F172A',
+              gold: '#D4AF37'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Preload High-Resolution 2048x1152 Wall Backdrops for Instant Sharp Rendering -->
+  <link rel="preload" as="image" href="./assets/wall-1-self-discovery.jpg">
+  <link rel="preload" as="image" href="./assets/wall-2-digital-identity.jpg">
+  <link rel="preload" as="image" href="./assets/wall-3-connection.jpg">
+  <link rel="preload" as="image" href="./assets/wall-4-spotlight-stage.jpg">
+
+  <!-- Grand Theme Stylesheet -->
+  <link rel="stylesheet" href="./src/styles/carnival.css">
+
+  <style>
+    /* Inline Fallback & Direct Rendering Support */
+    :root {
+      --bg-deep: #090306;
+      --burgundy-800: #420a1c;
+      --emerald-800: #064e3b;
+      --purple-800: #3b0764;
+      --navy-800: #152244;
+      --gold-primary: #d4af37;
+      --gold-glow: #fed766;
+    }
+    body {
+      background-color: #090306;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+    }
+  </style>
+</head>
+<body class="bg-[#090306] text-slate-100 antialiased selection:bg-amber-500 selection:text-black">
+
+  <!-- Main Application Container -->
+  <div id="app"></div>
+
+  <!-- Universal Application Bundle (Runs seamlessly across file:/// and HTTP localhost) -->
+  <script src="./dist/bundle.js"></script>
+  <script src="../../engine/bridge.js"></script>
+
+</body>
+</html>

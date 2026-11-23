@@ -1,0 +1,121 @@
+/**
+ * Completion adapter for an existing room page.
+ * Active only when the hub opens the room (?inspireHub=1).
+ * Reports a genuine completion signal back to the parent journey.
+ */
+(function () {
+  if (!window.URLSearchParams) return;
+  var params = new URLSearchParams(window.location.search);
+  if (params.get('inspireHub') !== '1') return;
+  if (!window.parent || window.parent === window) return;
+
+  var roomId = params.get('room');
+  var signal = params.get('signal') || 'escape';
+  var sent = false;
+
+  function notify() {
+    if (sent || !roomId) return;
+    sent = true;
+    window.parent.postMessage({
+      source: 'inspire-life',
+      type: 'room-complete',
+      roomId: roomId
+    }, '*');
+  }
+
+  function after(target, method, shouldNotify) {
+    if (!target || typeof target[method] !== 'function' || target['__inspireWrapped_' + method]) return false;
+    var original = target[method];
+    function wrapped() {
+      var result = original.apply(this, arguments);
+      try {
+        if (shouldNotify.call(this)) notify();
+      } catch (err) {}
+      return result;
+    }
+    wrapped.__inspireWrapped = true;
+    target[method] = wrapped;
+    target['__inspireWrapped_' + method] = true;
+    return true;
+  }
+
+  function install() {
+    if (window.roomController) {
+      window.roomController.enterSpecializedRoom = function (legacyId) {
+        window.parent.postMessage({
+          source: 'inspire-life',
+          type: 'legacy-enter',
+          legacyId: legacyId
+        }, '*');
+      };
+    }
+
+    if (window.app && typeof window.app.selectMapRoom === 'function') {
+      window.app.selectMapRoom = function (zoneId) {
+        window.parent.postMessage({
+          source: 'inspire-life',
+          type: 'map-select',
+          zoneId: zoneId
+        }, '*');
+      };
+    }
+
+    if (signal === 'escape') {
+      after(window.roomController, 'escapeRoom1', function () {
+        var room = window.gameState && window.gameState.state && window.gameState.state.rooms
+          ? window.gameState.state.rooms[1]
+          : null;
+        return !!(room && room.escaped === true && room.keyAcquired === true);
+      });
+    }
+
+    if (signal === 'module5') {
+      after(window.module5Wall4, 'exitRoom', function () {
+        var state = window.module5Wall4 && window.module5Wall4.getState ? window.module5Wall4.getState() : null;
+        return !!(state && state.isLabCompleted === true);
+      });
+    }
+
+    if (signal === 'relationship') {
+      var relationshipTimer = window.setInterval(function () {
+        if (window.relationshipJourney && window.relationshipJourney.state.complete === true) {
+          window.clearInterval(relationshipTimer);
+          notify();
+        }
+      }, 400);
+    }
+
+    if (signal === 'problem') {
+      after(window.module5State, 'markModule5Complete', function () {
+        var state = window.module5State && window.module5State.state;
+        return !!(state && state.completed === true);
+      });
+    }
+
+    if (signal === 'branding') {
+      var seen = false;
+      var initialEscaped = null;
+      var timer = window.setInterval(function () {
+        var app = window.carnivalApp;
+        if (!app) return;
+        if (!seen) {
+          seen = true;
+          initialEscaped = app.isDoorEscaped === true;
+          return;
+        }
+        if (!initialEscaped && app.isDoorEscaped === true) {
+          window.clearInterval(timer);
+          notify();
+        }
+      }, 400);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', install);
+  } else {
+    install();
+  }
+  window.setTimeout(install, 0);
+  window.setTimeout(install, 600);
+})();

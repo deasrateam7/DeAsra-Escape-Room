@@ -1,0 +1,20 @@
+{
+  "activityId": "7560",
+  "module": 6,
+  "video": {
+    "provider": "vimeo",
+    "id": "76979871",
+    "url": "https://vimeo.com/76979871",
+    "title": "Broken Startup - Problem Solving"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "text": "What should a startup validate before building extensively?",
+      "options": ["A logo", "Customer need", "An office", "A complex app"],
+      "correct": [1],
+      "explanation": "Validating customer need reduces the risk of building something unwanted.",
+      "marks": 1
+    }
+  ]
+}

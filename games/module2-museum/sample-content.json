@@ -1,0 +1,188 @@
+{
+  "activities": {
+    "1": {
+      "activityId": "7561-kb1",
+      "module": 2,
+      "video": {
+        "provider": "vimeo",
+        "id": "76979871",
+        "url": "https://vimeo.com/76979871",
+        "title": "Personal Money Management - Starting the Journey"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "text": "What is the first practical step toward better personal financial control?",
+          "options": ["Ignore small expenses", "Track where money is going", "Borrow for wants", "Wait until income increases"],
+          "correct": [1],
+          "explanation": "Tracking income and spending reveals where money is going before a plan can improve it.",
+          "marks": 1
+        }
+      ]
+    },
+    "2": {
+      "activityId": "7561-kb2",
+      "module": 2,
+      "video": {
+        "provider": "vimeo",
+        "id": "76979871",
+        "url": "https://vimeo.com/76979871",
+        "title": "Personal Finance Snapshot - Your Money Story"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "text": "Under the 50/30/20 rule, what does the 20% represent?",
+          "options": ["Luxury spending", "Savings, investments, and debt reduction", "Rent", "Marketing"],
+          "correct": [1],
+          "explanation": "The 20% is allocated to savings, investments, and debt reduction.",
+          "marks": 1
+        },
+        {
+          "id": "q2",
+          "text": "Which habits support a practical monthly money plan?",
+          "options": ["Track spending", "Set a fixed savings amount", "Ignore bills", "Borrow for optional purchases"],
+          "correct": [0, 1],
+          "explanation": "Tracking spending and setting a fixed savings amount create a repeatable money plan.",
+          "marks": 2
+        }
+      ]
+    },
+    "3": {
+      "activityId": "7561-kb3",
+      "module": 2,
+      "video": {
+        "provider": "vimeo",
+        "id": "76979871",
+        "url": "https://vimeo.com/76979871",
+        "title": "Personal Money Management - Building Lasting Habits"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "text": "Why is distinguishing needs from wants useful?",
+          "options": ["It removes every enjoyable expense", "It helps allocate money deliberately", "It guarantees higher income", "It eliminates saving"],
+          "correct": [1],
+          "explanation": "Needs-versus-wants thinking helps money be allocated intentionally.",
+          "marks": 1
+        }
+      ]
+    },
+    "4": {
+      "activityId": "7561-kb4",
+      "module": 2,
+      "video": {
+        "provider": "vimeo",
+        "id": "76979871",
+        "url": "https://vimeo.com/76979871",
+        "title": "Growth Mindset - Turning Friction into Opportunity"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "text": "Which habit is most useful for spotting opportunities?",
+          "options": ["Waiting for proven trends", "Observing daily frustrations and asking how they might be solved", "Copying competitors unchanged", "Relying only on intuition"],
+          "correct": [1],
+          "explanation": "Observing real pain points and asking constructive questions reveals opportunities.",
+          "marks": 1
+        }
+      ]
+    },
+    "5": {
+      "activityId": "7561-kb5",
+      "module": 2,
+      "video": {
+        "provider": "vimeo",
+        "id": "76979871",
+        "url": "https://vimeo.com/76979871",
+        "title": "Personal Finance and Capital Allocation"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "text": "Under the 50/30/20 rule, what does the 20% represent?",
+          "options": ["Luxury spending", "Emergency savings, investments, and debt reduction", "Office rent", "Marketing"],
+          "correct": [1],
+          "explanation": "The 20% allocation supports savings, investments, and debt reduction.",
+          "marks": 1
+        }
+      ]
+    },
+    "6": {
+      "activityId": "7561-kb6",
+      "module": 2,
+      "video": {
+        "provider": "vimeo",
+        "id": "76979871",
+        "url": "https://vimeo.com/76979871",
+        "title": "Crafting an Authentic Professional Reputation"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "text": "What is the strongest foundation for an authentic personal brand?",
+          "options": ["Posting viral content without relevance", "Consistent value and trust in a specific domain", "Exaggerating achievements", "Copying competitors completely"],
+          "correct": [1],
+          "explanation": "Consistent execution and trustworthy value build an authentic personal brand.",
+          "marks": 1
+        }
+      ]
+    },
+    "7": {
+      "activityId": "7561-kb7",
+      "module": 2,
+      "video": {
+        "provider": "vimeo",
+        "id": "76979871",
+        "url": "https://vimeo.com/76979871",
+        "title": "Problem Definition and Scalable Solutions"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "text": "What is the first step in effective business idea generation?",
+          "options": ["Building a complex website", "Understanding and validating the customer problem", "Hiring a large agency", "Borrowing before user conversations"],
+          "correct": [1],
+          "explanation": "Problem validation shows whether a proposed solution serves a genuine need.",
+          "marks": 1
+        }
+      ]
+    }
+  },
+  "puzzleLearning": {
+    "selfCheckQuestions": [
+      "Do you know how much money you spent last week?",
+      "Do you save a fixed portion of your income regularly?",
+      "Have you tracked your daily spending in a notebook or app?",
+      "Do you compare prices and quality before major purchases?",
+      "Do you know your long-term money goal for the next 1–3 years?",
+      "Do you create a monthly spending plan before the month begins?",
+      "Do you clearly distinguish between essential needs and impulse wants?",
+      "Do you check your bank balance or cash accounts regularly?",
+      "Do you avoid borrowing money for unnecessary luxury items?",
+      "Do you keep an emergency cash buffer for sudden unexpected events?"
+    ],
+    "video31": {
+      "stages": [
+        {"badge":"STAGE 1: THE INVISIBLE LEAKS","icon":"🧭","caption":"Tracking your money is like checking your compass before a voyage. Unseen daily leaks sink the greatest fortunes."},
+        {"badge":"STAGE 2: MYSTERY DEFICITS","icon":"🪙","caption":"The merchant feared theft had taken his coins, but casual, untracked cash transactions were the true drain."},
+        {"badge":"STAGE 3: ACTIVE RECORDING","icon":"📜","caption":"When you match every receipt against your diary immediately, mystery shortages disappear forever."},
+        {"badge":"STAGE 4: CAPITAL MINDFULNESS","icon":"🛡️","caption":"Every rupee given a clear purpose strengthens your financial runway and unlocks lasting peace of mind."}
+      ]
+    },
+    "video32": {
+      "stages": [
+        {"badge":"MODULE 3.2 • PART 1: THE POWER OF ALLOCATION","title":"Give Every Rupee a Job","sub":"When income is pooled in one loose pile, money evaporates. Dividing into seven envelopes creates unbreakable boundaries.","caption":"Assign every rupee a specific purpose before you spend a single penny."},
+        {"badge":"MODULE 3.2 • PART 2: THE DEFENSIVE BOUNDARIES","title":"Living Costs & Emergency Shields","sub":"Cap Living Expenses at 50% (max ₹5,000). Hold at least 10% (min ₹1,000) for Emergencies to prevent debt traps.","caption":"Never let everyday necessities eat into your emergency safety reserves."},
+        {"badge":"MODULE 3.2 • PART 3: GROWTH, RECREATION & SKILL","title":"Future Independence","sub":"Savings, Investment, Business, Education, and planned Recreation support a balanced financial plan.","caption":"A balanced budget funds essential joy today while building compounding wealth for tomorrow."}
+      ]
+    },
+    "video34": {
+      "stages": [
+        {"badge":"MODULE 3.4 • PART 1: PRIORITIES EVOLVE","title":"What Would You Prioritize?","sub":"A student's top asset is earning potential; a new earner must avoid lifestyle creep; a partner must manage combined responsibilities.","caption":"Financial success is not one fixed formula—it is adapting wisely to each life chapter."},
+        {"badge":"MODULE 3.4 • PART 2: COPING WITH VOLATILITY","title":"Defending Your Future","sub":"Side hustlers require thicker emergency buffers. Early retirees must live off compounding dividends rather than panic-selling capital.","caption":"Never bet your primary safety cushion on speculative ventures."},
+        {"badge":"MODULE 3.4 • PART 3: THE ACTION COMMITMENT","title":"Building Your Custom Plan","sub":"Balance essential costs, maintain emergency reserves, invest in continuous skills, and commit to consistent monthly saving.","caption":"Small, automated monthly commitments build unstoppable generational wealth."}
+      ]
+    }
+  }
+}

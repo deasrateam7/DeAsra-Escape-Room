@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LMS Simulation Host Page</title>
+  <style>
+    body { margin: 0; padding: 0; background: #111; color: #fff; font-family: sans-serif; }
+    #header { padding: 8px 16px; background: #222; border-bottom: 1px solid #333; font-size: 14px; }
+    iframe { width: 100vw; height: calc(100vh - 40px); border: 0; }
+  </style>
+</head>
+<body>
+  <div id="header">LMS Activity Host Simulation | Status: <span id="status">Waiting for completion...</span></div>
+  <script>
+    window.__completeEvents = [];
+    window.__lastPayload = null;
+
+    window.addEventListener('message', function (event) {
+      if (event.data && event.data.type === 'escaperoom:complete') {
+        window.__completeEvents.push(event.data);
+        window.__lastPayload = event.data.payload;
+        var st = document.getElementById('status');
+        if (st) st.textContent = 'Received escaperoom:complete! Score: ' + event.data.payload.score + '/' + event.data.payload.maxScore;
+      }
+    });
+
+    var params = new URLSearchParams(window.location.search);
+    var targetModule = params.get('module') || 'module2-museum';
+    var provider = params.get('provider') || 'vimeo';
+    var videoId = provider === 'youtube' ? 'dQw4w9WgXcQ' : '76979871';
+    var videoUrl = provider === 'youtube'
+      ? 'https://www.youtube.com/watch?v=' + videoId
+      : 'https://vimeo.com/' + videoId;
+
+    var customActId = 'host-injected-' + targetModule;
+
+    window.ESCAPEROOM_CONFIG = {
+      content: {
+        activityId: customActId,
+        module: 2,
+        video: {
+          provider: provider,
+          id: videoId,
+          url: videoUrl,
+          title: 'LMS Host Course Video: ' + targetModule
+        },
+        questions: [
+          {
+            id: 'q1',
+            text: 'Host Question 1: Single choice',
+            options: ['Option 1 (Wrong)', 'Option 2 (Correct)', 'Option 3 (Wrong)'],
+            correct: [1],
+            explanation: 'Option 2 is correct per LMS curriculum.',
+            marks: 2
+          },
+          {
+            id: 'q2',
+            text: 'Host Question 2: Multi choice',
+            options: ['Choice A', 'Choice B', 'Choice C (Incorrect)'],
+            correct: [0, 1],
+            explanation: 'Choices A and B are correct.',
+            marks: 3
+          }
+        ]
+      },
+      activityId: customActId,
+      returnOrigin: window.location.origin
+    };
+  </script>
+  <iframe id="game-frame" src=""></iframe>
+  <script>
+    document.getElementById('game-frame').src = '/games/' + targetModule + '/index.html';
+  </script>
+</body>
+</html>
