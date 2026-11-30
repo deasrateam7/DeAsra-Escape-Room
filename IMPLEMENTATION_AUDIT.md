@@ -627,3 +627,44 @@ Testing was executed via Chrome DevTools Protocol (CDP) using a dedicated headle
 **PASS**
 
 Tasks 3 and 4 are fully implemented, verified, and operational across all six games according to LMS integration contracts 3a, 3b, and 3c.
+
+
+## F1–F6 Handover Merge Review
+
+The remediation files were merged selectively into the existing repository
+snapshot. The original lobby `index.html`, lobby assets, game assets, room
+layouts, and Module 4 game were retained from the repository base.
+
+- **F1 — LMS ready/config/resize:** The game requests host config with
+  `escaperoom:ready`, accepts a config message from the expected parent, and
+  emits `escaperoom:resize` after configuration and UI size changes.
+- **F2 — Hosted fail-closed:** Hosted games do not fetch `sample-content.json`
+  when host config is absent or invalid. Standalone launches retain their
+  sample-content fallback.
+- **F3 — Completion target origin:** Completion is sent only to a validated
+  HTTP(S) `returnOrigin` or the validated host origin. No wildcard completion
+  target is used.
+- **F4 — Incoming origin validation:** Host messages must come from
+  `window.parent` and match the expected parent origin. If the parent origin
+  cannot be established, the handshake is not broadcast and no arbitrary
+  parent origin is accepted.
+- **F5 — Recorded acknowledgement:** The game listens for
+  `escaperoom:recorded`, validates its source/origin, displays success or
+  failure, and exposes retry behavior when the host write fails or times out.
+- **F6 — Hub bridge:** The shared bridge resolves the embedding hub origin
+  from ancestor-origin/referrer information and never uses `*`. All six
+  required game entry pages load `engine/bridge.js` consistently. The
+  preserved `hub/bridge.js` copy has the same target-origin restriction.
+
+### Merge-time checks
+
+- Node syntax validation: 62 JavaScript files passed.
+- JSON parsing: all 6 JSON files passed.
+- HTTP smoke check: all 6 required game entry pages returned HTTP 200.
+- Local script/style/image references: all checked references resolved,
+  except the Module 0 `about:blank` iframe placeholder, which is not a
+  project asset or missing dependency.
+- A fresh interactive browser run could not be completed in this environment;
+  the browser automation runtime blocked navigation to the local test server.
+  The remediation archive contains its prior browser test evidence; this merge
+  report does not claim those browser assertions were rerun on this archive.
