@@ -246,6 +246,12 @@
       }
 
       if (event.data.type === 'escaperoom:resize') {
+        var resizePayload = event.data.payload || {};
+        var requestedHeight = Number(resizePayload.height);
+        // Accept only a finite, sensible height from the already-validated room iframe.
+        if (Number.isFinite(requestedHeight) && requestedHeight >= 100 && requestedHeight <= 10000) {
+          roomFrame.style.height = Math.ceil(requestedHeight) + 'px';
+        }
         return;
       }
     }
