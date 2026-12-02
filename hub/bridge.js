@@ -9,6 +9,24 @@
   if (params.get('inspireHub') !== '1') return;
   if (!window.parent || window.parent === window) return;
 
+  // This ?inspireHub=1 channel is strictly for the local prototype hub (index.html / hub/experience.js);
+  // it never activates during LMS plugin launches and does not clash with the escaperoom:* postMessage flow.
+  var hubOrigin = null;
+  try {
+    if (window.location.ancestorOrigins && window.location.ancestorOrigins.length > 0) {
+      var ancestorOrigin = window.location.ancestorOrigins[0];
+      if (ancestorOrigin && ancestorOrigin !== 'null') hubOrigin = ancestorOrigin;
+    }
+  } catch (e) {}
+  if (!hubOrigin && document.referrer) {
+    try {
+      var refOrigin = new URL(document.referrer).origin;
+      if (refOrigin && refOrigin !== 'null') hubOrigin = refOrigin;
+    } catch (e) {}
+  }
+  // The bridge only talks to the actual parent hub; never guess or broadcast.
+  if (!hubOrigin || hubOrigin === '*') return;
+
   var roomId = params.get('room');
   var signal = params.get('signal') || 'escape';
   var sent = false;
@@ -20,7 +38,7 @@
       source: 'inspire-life',
       type: 'room-complete',
       roomId: roomId
-    }, '*');
+    }, hubOrigin);
   }
 
   function after(target, method, shouldNotify) {
@@ -46,7 +64,7 @@
           source: 'inspire-life',
           type: 'legacy-enter',
           legacyId: legacyId
-        }, '*');
+        }, hubOrigin);
       };
     }
 
@@ -56,7 +74,7 @@
           source: 'inspire-life',
           type: 'map-select',
           zoneId: zoneId
-        }, '*');
+        }, hubOrigin);
       };
     }
 

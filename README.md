@@ -25,14 +25,9 @@ Then open `http://localhost:8095/`. The Introduction starts immediately; its
 completion opens the lobby. Serve the project root (not an individual game
 folder) so the game pages can reach `/engine`.
 
-Module 2's standalone activity content is in
-`games/module2-museum/sample-content.json`. Before the game's scripts load, the
-host may provide the same object as `window.ESCAPEROOM_CONTENT` or as
-`window.ESCAPEROOM_CONFIG.content`; the engine content loader validates it and
-uses the bundled JSON when no object is provided.
-
-All six game folders now load the shared `engine/js/contentLoader.js`.
-Each folder has a standalone `sample-content.json` fallback:
+All six game folders load the shared `engine/js/contentLoader.js`.
+Each folder has a standalone `sample-content.json` fallback used only when the
+game is opened directly (no parent frame):
 
 - `games/module0-intro/sample-content.json`
 - `games/module1-mindset/sample-content.json`
@@ -41,52 +36,44 @@ Each folder has a standalone `sample-content.json` fallback:
 - `games/module5-trust/sample-content.json`
 - `games/module6-startup/sample-content.json`
 
-## Host injection
+## LMS host handshake (`postMessage`)
 
-Set the primary configuration before loading the game scripts:
+When embedded inside a parent LMS iframe (`window.parent !== window`), the game
+does not read parent globals and fails closed (showing `"Content unavailable,
+please reload."` instead of falling back to `sample-content.json`) if no valid
+config is delivered.
 
-```html
-<script>
-window.ESCAPEROOM_CONFIG = {
-  content: {
-    activityId: "7561",
-    module: 2,
-    video: {
-      provider: "vimeo",
-      id: "76979871",
-      url: "https://vimeo.com/76979871",
-      title: "Personal Money Management - Introduction"
-    },
-    questions: [{
-      id: "q1",
-      text: "Sample question?",
-      options: ["Option A", "Option B", "Option C"],
-      correct: [1],
-      explanation: "Option B is correct.",
-      marks: 1
-    }]
-  },
-  activityId: "7561",
-  returnOrigin: "https://example-lms.test"
-};
-</script>
+The hosted handshake sequence is:
+
+```text
+game -> host : { type: "escaperoom:ready" }
+host -> game : { type: "escaperoom:config", payload: { content, activityId, returnOrigin } }
+game -> host : { type: "escaperoom:resize", payload: { height } }
+game -> host : { type: "escaperoom:complete", payload: { activityId, answers, score, maxScore, durationSec } }
+host -> game : { type: "escaperoom:recorded", payload: { score, maxScore, passed } }
 ```
 
-`window.ESCAPEROOM_CONTENT` is also supported. `ESCAPEROOM_CONFIG.content`
-has priority. When neither exists, the loaded game reads its own
+`returnOrigin` must be an explicit `http:` or `https:` origin (wildcards such as
+`"*"` are rejected). The game derives the parent origin from browser-provided
+ancestor-origin/referrer information and sends `escaperoom:ready` only to that
+specific origin. If the parent origin cannot be established, the handshake
+fails closed rather than broadcasting with `"*"`. `test_host.html` exercises
+this production handshake.
+
+For standalone local testing (no parent frame), `window.ESCAPEROOM_CONFIG` or
+`window.ESCAPEROOM_CONTENT` may still be set on the page before loading game
+scripts; when neither exists in standalone mode, the game loads its own
 `sample-content.json`.
 
-Module 2 may also receive a mapped `activities` object:
+Module 2 may also receive a mapped `activities` object inside `content`:
 
 ```javascript
-window.ESCAPEROOM_CONFIG = {
-  content: {
-    activities: {
-      "1": { /* activity for Knowledge Box 1 */ },
-      "2": { /* activity for Knowledge Box 2 */ }
-    }
+{
+  activities: {
+    "1": { /* activity for Knowledge Box 1 */ },
+    "2": { /* activity for Knowledge Box 2 */ }
   }
-};
+}
 ```
 
 Module 6 uses the Broken Startup game from the Problem Solving and Business

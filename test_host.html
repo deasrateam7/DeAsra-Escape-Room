@@ -6,70 +6,130 @@
   <style>
     body { margin: 0; padding: 0; background: #111; color: #fff; font-family: sans-serif; }
     #header { padding: 8px 16px; background: #222; border-bottom: 1px solid #333; font-size: 14px; }
-    iframe { width: 100vw; height: calc(100vh - 40px); border: 0; }
+    iframe { width: 100%; height: 80vh; border: 0; display: block; }
   </style>
 </head>
 <body>
-  <div id="header">LMS Activity Host Simulation | Status: <span id="status">Waiting for completion...</span></div>
+  <div id="header">LMS Activity Host Simulation | Status: <span id="status">Waiting for escaperoom:ready...</span></div>
+  <iframe id="game-frame" src=""></iframe>
   <script>
+    window.__readyEvents = [];
+    window.__resizeEvents = [];
     window.__completeEvents = [];
     window.__lastPayload = null;
-
-    window.addEventListener('message', function (event) {
-      if (event.data && event.data.type === 'escaperoom:complete') {
-        window.__completeEvents.push(event.data);
-        window.__lastPayload = event.data.payload;
-        var st = document.getElementById('status');
-        if (st) st.textContent = 'Received escaperoom:complete! Score: ' + event.data.payload.score + '/' + event.data.payload.maxScore;
-      }
-    });
+    window.__configSent = false;
 
     var params = new URLSearchParams(window.location.search);
+    window.__failAck = params.get('failAck') === '1';
     var targetModule = params.get('module') || 'module2-museum';
     var provider = params.get('provider') || 'vimeo';
     var videoId = provider === 'youtube' ? 'dQw4w9WgXcQ' : '76979871';
     var videoUrl = provider === 'youtube'
       ? 'https://www.youtube.com/watch?v=' + videoId
       : 'https://vimeo.com/' + videoId;
-
+    var moduleNumMatch = targetModule.match(/module(\d+)/);
+    var moduleNum = moduleNumMatch ? Number(moduleNumMatch[1]) : 2;
     var customActId = 'host-injected-' + targetModule;
 
-    window.ESCAPEROOM_CONFIG = {
-      content: {
-        activityId: customActId,
-        module: 2,
-        video: {
-          provider: provider,
-          id: videoId,
-          url: videoUrl,
-          title: 'LMS Host Course Video: ' + targetModule
-        },
-        questions: [
-          {
-            id: 'q1',
-            text: 'Host Question 1: Single choice',
-            options: ['Option 1 (Wrong)', 'Option 2 (Correct)', 'Option 3 (Wrong)'],
-            correct: [1],
-            explanation: 'Option 2 is correct per LMS curriculum.',
-            marks: 2
-          },
-          {
-            id: 'q2',
-            text: 'Host Question 2: Multi choice',
-            options: ['Choice A', 'Choice B', 'Choice C (Incorrect)'],
-            correct: [0, 1],
-            explanation: 'Choices A and B are correct.',
-            marks: 3
-          }
-        ]
-      },
+    var baseActivity = {
       activityId: customActId,
-      returnOrigin: window.location.origin
+      module: moduleNum,
+      video: {
+        provider: provider,
+        id: videoId,
+        url: videoUrl,
+        title: 'LMS Host Course Video: ' + targetModule
+      },
+      questions: [
+        {
+          id: 'q1',
+          text: 'Host Question 1: Single choice',
+          options: ['Option 1 (Wrong)', 'Option 2 (Correct)', 'Option 3 (Wrong)'],
+          correct: [1],
+          explanation: 'Option 2 is correct per LMS curriculum.',
+          marks: 2
+        },
+        {
+          id: 'q2',
+          text: 'Host Question 2: Multi choice',
+          options: ['Choice A', 'Choice B', 'Choice C (Incorrect)'],
+          correct: [0, 1],
+          explanation: 'Choices A and B are correct.',
+          marks: 3
+        }
+      ]
     };
-  </script>
-  <iframe id="game-frame" src=""></iframe>
-  <script>
-    document.getElementById('game-frame').src = '/games/' + targetModule + '/index.html';
+
+    var contentPayload = baseActivity;
+    if (params.get('multi') === '1') {
+      contentPayload = {
+        activities: {
+          '1': Object.assign({}, baseActivity, { activityId: customActId + '-kb1' }),
+          '2': Object.assign({}, baseActivity, { activityId: customActId + '-kb2' })
+        }
+      };
+    }
+    if (params.get('badConfig') === '1') {
+      contentPayload = { invalid: true };
+    }
+
+    var hostPayload = {
+      content: contentPayload,
+      activityId: customActId,
+      returnOrigin: params.get('badOrigin') === '1' ? '*' : window.location.origin
+    };
+
+    var frame = document.getElementById('game-frame');
+
+    window.addEventListener('message', function (event) {
+      if (event.origin !== window.location.origin || event.source !== frame.contentWindow) {
+        return;
+      }
+      var data = event.data;
+      if (!data || typeof data !== 'object') return;
+      var st = document.getElementById('status');
+
+      if (data.type === 'escaperoom:ready') {
+        window.__readyEvents.push(data);
+        if (params.get('skipConfig') === '1') {
+          if (st) st.textContent = 'Received escaperoom:ready (skipConfig=1, withholding config)';
+          return;
+        }
+        frame.contentWindow.postMessage({
+          type: 'escaperoom:config',
+          payload: hostPayload
+        }, window.location.origin);
+        window.__configSent = true;
+        if (st) st.textContent = 'Handshake complete: sent escaperoom:config (' + customActId + ')';
+      } else if (data.type === 'escaperoom:resize') {
+        window.__resizeEvents.push(data);
+        if (data.payload && Number.isFinite(data.payload.height)) {
+          frame.style.height = Math.max(480, Math.round(data.payload.height)) + 'px';
+        }
+      } else if (data.type === 'escaperoom:complete') {
+        window.__completeEvents.push(data);
+        window.__lastPayload = data.payload;
+        if (st) {
+          st.textContent = 'Received escaperoom:complete! Score: ' +
+            data.payload.score + '/' + data.payload.maxScore;
+        }
+        if (params.get('skipAck') === '1') return;
+
+        var p = data.payload || {};
+        var passed = (typeof p.maxScore === 'number' && p.maxScore > 0)
+          ? p.score >= Math.ceil(p.maxScore * 0.5)
+          : true;
+        var ackPayload = window.__failAck
+          ? { ok: false, error: 'Simulated LMS write failure' }
+          : { score: p.score, maxScore: p.maxScore, passed: passed };
+        frame.contentWindow.postMessage({
+          type: 'escaperoom:recorded',
+          payload: ackPayload
+        }, window.location.origin);
+      }
+    });
+
+    frame.src = '/games/' + encodeURIComponent(targetModule) + '/index.html';
   </script>
 </body>
 </html>

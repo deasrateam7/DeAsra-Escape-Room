@@ -202,7 +202,61 @@
 
   window.addEventListener('message', function (event) {
     if (event.origin !== window.location.origin || !event.data ||
-        event.data.source !== 'inspire-life') return;
+        typeof event.data !== 'object') return;
+
+    var roomFrame = byId('room-frame');
+    if (roomFrame && event.source === roomFrame.contentWindow) {
+      if (event.data.type === 'escaperoom:ready') {
+        var currentRoom = activeRoomId ? window.inspireRoomById(activeRoomId) : null;
+        if (!currentRoom || !currentRoom.entry) return;
+        var sampleUrl = currentRoom.entry.replace(/index\.html(?:\?.*)?$/, 'sample-content.json');
+        fetch(sampleUrl)
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (content) {
+            if (!roomFrame.contentWindow) return;
+            roomFrame.contentWindow.postMessage({
+              type: 'escaperoom:config',
+              payload: {
+                content: content,
+                activityId: (content && content.activityId) || String(currentRoom.module),
+                returnOrigin: window.location.origin
+              }
+            }, window.location.origin);
+          })
+          .catch(function (err) {
+            console.warn('Unable to serve hub sample content:', err);
+          });
+        return;
+      }
+
+      if (event.data.type === 'escaperoom:complete') {
+        var payload = event.data.payload || {};
+        event.source.postMessage({
+          type: 'escaperoom:recorded',
+          payload: {
+            score: payload.score,
+            maxScore: payload.maxScore,
+            passed: true
+          }
+        }, window.location.origin);
+        return;
+      }
+
+      if (event.data.type === 'escaperoom:resize') {
+        var resizePayload = event.data.payload || {};
+        var requestedHeight = Number(resizePayload.height);
+        // Accept only a finite, sensible height from the already-validated room iframe.
+        if (Number.isFinite(requestedHeight) && requestedHeight >= 100 && requestedHeight <= 10000) {
+          roomFrame.style.height = Math.ceil(requestedHeight) + 'px';
+        }
+        return;
+      }
+    }
+
+    if (event.data.source !== 'inspire-life') return;
 
     if (event.data.type === 'room-complete') {
       var result = progress.markComplete(event.data.roomId);
