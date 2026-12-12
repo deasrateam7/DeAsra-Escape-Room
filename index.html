@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Inspire.LIFE Escape Room Journey</title>
   <link rel="stylesheet" href="hub/experience.css">
 </head>
@@ -35,23 +35,26 @@
   </section>
 
   <section id="screen-map" class="journey-screen" aria-label="Building map">
+    <button id="close-map" class="map-close journey-btn ghost" type="button">Close map</button>
     <div class="map-frame">
       <img src="Lobby/assets/building_map_parchment.jpg" alt="deAsra building blueprint">
-      <button id="close-map" class="map-close journey-btn ghost" type="button">Close map</button>
-      <button class="map-zone zone-introduction" type="button" data-room-id="introduction" aria-label="Module 0 — Introduction"></button>
+      <button class="map-zone zone-introduction" type="button" data-room-id="introduction" aria-label="Module 0 — Introduction to deAsra inspireLIFE"></button>
       <button class="map-zone zone-mindset" type="button" data-room-id="mindset" aria-label="Module 1 — Mindset"></button>
-      <button class="map-zone zone-museum" type="button" data-room-id="money" aria-label="Module 2 — Museum of Lost Fortunes"></button>
       <button class="map-zone zone-branding" type="button" data-room-id="branding" aria-label="Module 4 — Personal Branding"></button>
       <button class="map-zone zone-vault" type="button" data-room-id="cashflow" aria-label="Module 3 — Financial Vault"></button>
-      <button class="map-zone zone-trust" type="button" data-room-id="relationship" aria-label="Module 5 — Trust Network"></button>
       <button class="map-zone zone-startup" type="button" data-room-id="problem-solving" aria-label="Module 6 — Broken Startup"></button>
     </div>
+    <aside class="map-directory" aria-label="All module destinations">
+      <h2>All destinations</h2>
+      <p>Choose any unlocked module. Map markers match the labeled rooms; every module is listed here.</p>
+      <div id="map-room-list" class="map-room-list"></div>
+    </aside>
   </section>
 
   <section id="screen-play" class="journey-screen is-active" aria-label="Room in play">
     <div class="play-bar">
       <div>
-        <h2 id="play-title">Introduction</h2>
+        <h2 id="play-title">Module 0 — Introduction to deAsra inspireLIFE</h2>
         <small id="play-note"></small>
       </div>
       <button id="return-lobby" class="journey-btn" type="button" hidden>Return to Lobby</button>
@@ -65,7 +68,7 @@
       <div class="badge-seal" aria-hidden="true">♛</div>
       <p class="intro-kicker">Course complete</p>
       <h1>The house is yours</h1>
-      <p>All seven game rooms are complete.</p>
+      <p>All nine game rooms are complete.</p>
       <div class="stat-row">
         <div><strong id="complete-count">0</strong><span>Rooms completed</span></div>
         <div><strong id="complete-total">0</strong><span>Required rooms</span></div>

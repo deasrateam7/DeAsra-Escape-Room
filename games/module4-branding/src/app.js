@@ -15,7 +15,7 @@
 import { audioEngine } from './components/AudioEngine.js';
 import { renderGrandCarnivalHall } from './components/GrandCarnivalHall.js';
 import { renderStationActivityModal, initStationModalInteractions } from './components/ActivityRenderer.js';
-import { PAVILIONS_DATA, CARNIVAL_METADATA } from './data/pavilionsData.js';
+import { PAVILIONS_DATA, CARNIVAL_METADATA, loadPavilionContent } from './data/pavilionsData.js';
 
 class CarnivalApp {
   constructor() {
@@ -1977,9 +1977,16 @@ class CarnivalApp {
 }
 
 // Direct initialization on load with NO WELCOME PAGE
-const initCarnivalApp = () => {
+const initCarnivalApp = async () => {
   if (!window.carnivalApp) {
-    window.carnivalApp = new CarnivalApp();
+    try {
+      await loadPavilionContent();
+      window.carnivalApp = new CarnivalApp();
+    } catch (error) {
+      console.error('Personal Branding could not start:', error);
+      document.getElementById('app').textContent =
+        'Personal Branding could not load its content. Please reload the room.';
+    }
   }
 };
 

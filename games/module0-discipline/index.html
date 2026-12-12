@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE LAST BELL — Discipline to Execute</title>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./src/styles/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Master Classroom Viewport: 100vw x 100vh Edge-to-Edge (Zero Margins, Zero Bars) -->
+    <div id="classroom-viewport" class="classroom-full-viewport">
+      <div id="classroom-stage" class="classroom-stage-container">
+        <img id="classroom-hero-img" src="./assets/classroom_reference.jpg" alt="The Forgotten Classroom" class="classroom-hero-img" />
+        
+        <!-- Interactive Hotspot Beacons Layer -->
+        <div id="classroom-hotspots-layer" class="classroom-hotspots-layer"></div>
+      </div>
+    </div>
+
+    <!-- 3D Ambient Dust Particles Layer (Transparent Three.js Canvas) -->
+    <div id="canvas-container"></div>
+
+    <!-- Permanent Global Navigation Layer -->
+    <div id="global-nav-layer"></div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+  <script src="../../engine/bridge.js"></script>
+</body>
+</html>
