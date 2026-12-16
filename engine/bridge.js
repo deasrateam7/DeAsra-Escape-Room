@@ -128,6 +128,26 @@
       }, 400);
     }
 
+    if (signal === 'ai-productivity') {
+      var aiTimer = window.setInterval(function () {
+        var state = window.gameState && window.gameState.state;
+        if (state && state.finalLaunch && state.finalLaunch.launched === true) {
+          window.clearInterval(aiTimer);
+          notify();
+        }
+      }, 400);
+    }
+
+    if (signal === 'analytical') {
+      var analyticalTimer = window.setInterval(function () {
+        var state = window.module7State && window.module7State.state;
+        if (state && state.completed === true) {
+          window.clearInterval(analyticalTimer);
+          notify();
+        }
+      }, 400);
+    }
+
     if (signal === 'discipline') {
       var disciplineTimer = window.setInterval(function () {
         var state = window.gameState && window.gameState.state;

@@ -1,0 +1,57 @@
+{
+  "module": 7,
+  "title": "The Blackwood Investigation",
+  "videoUrl": "../../shared-assets/lesson-video.mp4",
+  "scoring": {
+    "marksPerQuestion": 1,
+    "passingScore": 4,
+    "assessmentQuestionCount": 6,
+    "sealAwardXP": 100,
+    "assessmentPassXP": 50
+  },
+  "knowledgeBoxes": {
+    "1": {"videoUrl": "../../shared-assets/lesson-video.mp4"},
+    "2": {"videoUrl": "../../shared-assets/lesson-video.mp4"},
+    "3": {"videoUrl": "../../shared-assets/lesson-video.mp4"},
+    "4": {"videoUrl": "../../shared-assets/lesson-video.mp4"},
+    "5": {"videoUrl": "../../shared-assets/lesson-video.mp4"},
+    "6": {"videoUrl": "../../shared-assets/lesson-video.mp4"},
+    "7": {"videoUrl": "../../shared-assets/lesson-video.mp4"}
+  },
+  "assessment71": {
+    "title": "ASSESSMENT 7.1 — THE PURPOSE & INTENT",
+    "passingScore": 4,
+    "questions": [
+      {"id":"a71_q1","text":"What is the primary purpose of defining your intent before beginning an investigation?","options":["To impress the client with a detailed brief","To filter relevant evidence from irrelevant noise","To ensure the investigation takes longer","To generate more paperwork"],"correct":1,"marks":1,"feedback":"Defining intent allows you to filter relevant evidence from noise, keeping your analysis focused."},
+      {"id":"a71_q2","text":"Which of the following best describes analytical purpose?","options":["Collecting as much data as possible","A clear question your analysis is designed to answer","The number of tools used in an investigation","The final report presented to management"],"correct":1,"marks":1,"feedback":"Analytical purpose is the clear question that guides what data matters and what does not."},
+      {"id":"a71_q3","text":"An analyst receives 200 data points. Their case question is why sales dropped in Q3. Which action demonstrates purpose-driven analysis?","options":["Analyse all 200 data points equally","Focus only on Q3 sales data and direct causes","Ignore data older than one week","Delegate the task to a junior analyst"],"correct":1,"marks":1,"feedback":"Purpose-driven analysis filters to only data directly relevant to the specific question."},
+      {"id":"a71_q4","text":"What happens when an analyst lacks clear intent?","options":["The analysis becomes faster and more accurate","They risk collecting irrelevant data and drawing unfocused conclusions","The client receives a better report","The investigation automatically narrows its scope"],"correct":1,"marks":1,"feedback":"Without clear intent, analysts waste time on irrelevant data and produce unfocused conclusions."},
+      {"id":"a71_q5","text":"Which question format best establishes investigative intent?","options":["What interesting things can we find in the data?","Why did customer retention fall in the target segment during March?","Can you tell us something useful?","Generate a report about everything that happened."],"correct":1,"marks":1,"feedback":"A precise question anchors the investigation and filters out irrelevant data."},
+      {"id":"a71_q6","text":"The detective found 10 clues but only 3 are relevant. What skill identified the relevant 3?","options":["Luck","Pattern recognition alone","Clarity of purpose and intent","Random selection"],"correct":2,"marks":1,"feedback":"Clarity of purpose determines which information is relevant and which is noise."}
+    ]
+  },
+  "assessment74": {
+    "title": "ASSESSMENT 7.4 — PATTERN RECOGNITION",
+    "passingScore": 4,
+    "questions": [
+      {"id":"a74_q1","text":"What is the primary purpose of pattern recognition in analytical thinking?","options":["To make data visualisations look better","To identify recurring structures that reveal causes or trends","To reduce the size of datasets","To replace statistical analysis"],"correct":1,"marks":1,"feedback":"Pattern recognition uncovers recurring structures that point to causes, trends, or signals."},
+      {"id":"a74_q2","text":"A detective notices every theft occurred on Tuesday between 10 PM and midnight. What skill is shown?","options":["Random guessing","Confirmation bias","Pattern recognition across time-based data","Elimination by exclusion"],"correct":2,"marks":1,"feedback":"Identifying a repeated time-based pattern is pattern recognition."},
+      {"id":"a74_q3","text":"Which is NOT a reliable pattern signal?","options":["An event occurring 5 times in the same context","A one-off anomaly with no repetition","A sequence repeated across independent sources","A correlation confirmed by multiple datasets"],"correct":1,"marks":1,"feedback":"A single anomaly with no repetition is noise, not a pattern."},
+      {"id":"a74_q4","text":"Complaints spike after every software update. What should the analyst do next?","options":["Ignore it as a coincidence","Investigate the causal link","Stop all updates immediately","Ask customers to submit fewer complaints"],"correct":1,"marks":1,"feedback":"A confirmed pattern is a hypothesis that should be investigated."},
+      {"id":"a74_q5","text":"What distinguishes a pattern from a coincidence?","options":["Patterns are always more dramatic","Coincidences involve more data","Patterns repeat across observations","Coincidences require interpretation"],"correct":2,"marks":1,"feedback":"A pattern repeats reliably; a coincidence is a one-off instance."},
+      {"id":"a74_q6","text":"Evidence shows 8 events: 5 repeat and 3 are one-offs. What should an analyst prioritise?","options":["The 3 one-offs","All 8 equally","The 5 repeating events","None"],"correct":2,"marks":1,"feedback":"Repeating events are patterns worth investigating."}
+    ]
+  },
+  "assessment77": {
+    "title": "ASSESSMENT 7.7 — ACTION AFTER ANALYSIS",
+    "passingScore": 4,
+    "questions": [
+      {"id":"a77_q1","text":"What does analysis paralysis mean?","options":["Completing analysis too quickly","Being unable to act because of excessive overthinking","Ignoring evidence","Analysing the wrong data"],"correct":1,"marks":1,"feedback":"Analysis paralysis occurs when overthinking prevents action."},
+      {"id":"a77_q2","text":"After a well-supported conclusion, what should an analyst do first?","options":["Collect more data indefinitely","Take a small deliberate action to test the conclusion","Discard the analysis","Wait for someone else"],"correct":1,"marks":1,"feedback":"Test a supported conclusion with a small action."},
+      {"id":"a77_q3","text":"What is the correct analytical action loop?","options":["Act → Analyze → Feedback → Update","Feedback → Analyze → Update → Act","Analyze → Act → Get Feedback → Update Analysis","Update → Feedback → Analyze → Act"],"correct":2,"marks":1,"feedback":"The loop is Analyze, Act, Get Feedback, then Update Analysis."},
+      {"id":"a77_q4","text":"A detective has a strong theory but no direct evidence. What is the next step?","options":["File the case unsolved","Announce the theory publicly","Design a small controlled experiment","Add more suspects"],"correct":2,"marks":1,"feedback":"A targeted experiment tests the theory efficiently."},
+      {"id":"a77_q5","text":"Why is feedback essential in the analytical action loop?","options":["It proves the analyst was right","It provides real-world data that confirms or challenges the theory","It allows blame","It replaces analysis"],"correct":1,"marks":1,"feedback":"Feedback provides real-world evidence that confirms or challenges the theory."},
+      {"id":"a77_q6","text":"Which behaviour represents action after analysis?","options":["Waiting until 100% certain","Acting immediately on instinct","Taking an evidence-based action and learning from it","Delegating all action"],"correct":2,"marks":1,"feedback":"Act deliberately on current evidence, then learn from the outcome."}
+    ]
+  }
+}
