@@ -78,11 +78,20 @@
       mapZone: 'gig-working'
     },
     {
+      id: 'ai-productivity',
+      name: 'AI in Productivity',
+      module: 9,
+      entry: 'games/module9-ai-productivity/index.html',
+      signal: 'ai-productivity',
+      required: true,
+      mapZone: 'ai-productivity'
+    },
+    {
       id: 'problem-solving',
-      name: 'Broken Startup',
-      module: 6,
-      entry: 'games/module6-startup/index.html',
-      signal: 'problem',
+      name: 'The Blackwood Investigation',
+      module: 7,
+      entry: 'games/module7-analytical/index.html',
+      signal: 'analytical',
       required: true,
       mapZone: 'ideas'
     }
@@ -107,7 +116,7 @@
       layout: 'three',
       doors: [
         { roomId: 'problem-solving', label: 'Analytical Skills' },
-        { roomId: 'mindset', label: 'AI in Productivity' },
+        { roomId: 'ai-productivity', label: 'AI in Productivity' },
         { roomId: 'gig-working', label: 'Gig Working' }
       ]
     },
@@ -132,6 +141,7 @@
     money: { action: 'room', roomId: 'money' },
     cashflow: { action: 'room', roomId: 'cashflow' },
     'gig-working': { action: 'room', roomId: 'gig-working' },
+    'ai-productivity': { action: 'room', roomId: 'ai-productivity' },
     relationship: { action: 'room', roomId: 'relationship' },
     'problem-solving': { action: 'room', roomId: 'problem-solving' }
   };

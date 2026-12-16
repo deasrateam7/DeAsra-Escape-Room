@@ -1,0 +1,12 @@
+{
+  "name": "m9-ai-prototype-studio",
+  "version": "1.0.0",
+  "description": "Module 9 – AI & Prototype Creation: Interactive 4-Wall Escape Studio",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["ai", "prompt-engineering", "prototype", "hallucinations", "ethics", "deasra"],
+  "author": "",
+  "license": "ISC"
+}
