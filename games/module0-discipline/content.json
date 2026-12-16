@@ -1,0 +1,391 @@
+{
+  "walls": [
+    {
+      "id": "wall-1",
+      "wallNumber": 1,
+      "title": "The Forgotten Classroom",
+      "theme": "Discipline to Execute: Foundations of Focus & Prioritization",
+      "objective": "Wall 1: Discover discipline principles, inspect the timetable, watch the CRT video, organize your desk, crack the clock lock, & pass the Mastery Assessment!",
+      "isUnlocked": true,
+      "isCompleted": false,
+      "thumbnail": "assets/thumbnails/classroom.jpg",
+      "description": "An old-school classroom filled with forgotten wisdom on daily habits, time mastery, and eliminating distractions.",
+      "stations": [
+        {
+          "id": "chalkboard",
+          "name": "The Chalkboard Manifesto",
+          "type": "lore",
+          "icon": "📋",
+          "description": "Read the foundational discipline quote and commit to the execution mindset."
+        },
+        {
+          "id": "timetable",
+          "name": "The Timetable Board",
+          "type": "activity",
+          "icon": "📅",
+          "description": "Organize high-energy vs. low-energy tasks using the Eisenhower Focus Matrix."
+        },
+        {
+          "id": "tv",
+          "name": "Retro CRT TV: Knowledge Box",
+          "type": "video",
+          "icon": "📺",
+          "description": "Watch the core video lecture on Habit Stacking, Focus Blocks, and the 2-Minute Rule."
+        },
+        {
+          "id": "desk",
+          "name": "Desk Distraction Audit",
+          "type": "activity",
+          "icon": "✏️",
+          "description": "Audit the study space to isolate distractions from essential focus tools."
+        },
+        {
+          "id": "cabinet",
+          "name": "The Clock & Cabinet Lock",
+          "type": "puzzle",
+          "icon": "🔐",
+          "description": "Align the analog clock riddle with the 4-digit cabinet padlock to obtain the Antique Clock Key."
+        },
+        {
+          "id": "assessment",
+          "name": "Wall 1 Mastery Assessment",
+          "type": "assessment",
+          "icon": "🎓",
+          "description": "Score 3/3 (100%) on the mastery assessment using the Antique Clock Key to certify Wall 1 and unlock Wall 2."
+        }
+      ],
+      "hints": {
+        "default": "Explore the classroom! Click the glowing hotspots on the chalkboard, timetable, desk, retro TV, cabinet, and teacher desk.",
+        "chalkboard": "Begin by examining the chalkboard message to understand the core mission of discipline.",
+        "timetable": "Look at the Timetable on the wall! Sort your tasks into Urgent vs Important blocks.",
+        "tv": "Turn on the vintage CRT TV to learn how the Two-Minute Rule eliminates procrastination.",
+        "desk": "Inspect the student desk. Remove buzzing phones and clutter to maximize focus.",
+        "cabinet": "Look up at the analog wall clock above the chalkboard. Note where the hands point to crack the cabinet combination!",
+        "assessment": "Review what you learned about discipline and answer the 3 checkpoint questions to certify Wall 1 and advance to Wall 2!"
+      }
+    },
+    {
+      "id": "wall-2",
+      "wallNumber": 2,
+      "title": "The Modern School Canteen",
+      "theme": "Physical Stamina, Starting Momentum & The Two-Minute Rule",
+      "objective": "Wall 2: Watch TV Videos 9.2 & 9.3, master Healthy Habits on the noticeboard, complete Two-Minute Rule, & proceed to Wall 3!",
+      "isUnlocked": false,
+      "isCompleted": false,
+      "thumbnail": "assets/canteen_reference.jpg",
+      "description": "A vibrant modern canteen where starting momentum, the 5 Healthy Habits, and the Two-Minute Rule are mastered.",
+      "stations": [
+        {
+          "id": "tv-videos",
+          "name": "Retro CRT TV: Compulsory Videos 9.2 & 9.3",
+          "type": "video",
+          "icon": "📺",
+          "description": "Watch Video 9.2 (Living a Disciplined Life), then unlock and complete Video 9.3 (How to Just Start)."
+        },
+        {
+          "id": "healthy-habits",
+          "name": "Healthy Habits Noticeboard",
+          "type": "activity",
+          "icon": "📌",
+          "description": "Master the 5 core daily disciplines (Drink Water, Eat Well, Sleep Enough, Be Active, Stay Positive) pinned to the canteen corkboard."
+        },
+        {
+          "id": "two-minute-rule",
+          "name": "Two-Minute Rule Workshop (Table Notebook)",
+          "type": "activity",
+          "icon": "⏱️",
+          "description": "Shrink difficult friction points down to 120-second starter rituals on the foreground study table."
+        },
+        {
+          "id": "reward-cabinet",
+          "name": "Canteen Reward Cabinet",
+          "type": "reward",
+          "icon": "🔐",
+          "description": "Unlocks after completing both compulsory TV videos, the Healthy Habits Board, and the Two-Minute Rule activity. Awards the Canteen Momentum Flask!"
+        }
+      ],
+      "hints": {
+        "default": "Explore the modern canteen! Power up the CRT TV to watch Videos 9.2 & 9.3, review the Healthy Habits noticeboard, and practice the Two-Minute Rule on the study table.",
+        "tv": "Power up the CRT TV to watch Video 9.2: Living a Disciplined Life, then proceed to Video 9.3: How to Just Start.",
+        "healthyHabits": "Inspect the Healthy Habits noticeboard on the right wall to align your 5 daily physical and mental stamina protocols.",
+        "twoMinuteRule": "Inspect the black notebook and colorful sticky notes on the foreground study table to practice breaking procrastination.",
+        "cabinet": "Complete both compulsory TV videos, the Healthy Habits noticeboard, and the Two-Minute Rule activity to unlock the wooden Reward Cabinet!"
+      }
+    },
+    {
+      "id": "wall-3",
+      "wallNumber": 3,
+      "title": "The Modern School Library",
+      "theme": "Deep Work Systems & Attention Architecture",
+      "objective": "Wall 3: Watch TV Videos 9.4 & 9.5, build your focus system, overcome distractions, and proceed to Wall 4!",
+      "isUnlocked": false,
+      "isCompleted": false,
+      "thumbnail": "assets/library_reference.jpg",
+      "description": "A serene, high-tech modern library where daily study systems, deep focus pods, task cards, and distraction shields are mastered.",
+      "stations": [
+        {
+          "id": "tv-videos",
+          "name": "Knowledge Box TV: Compulsory Videos 9.4 & 9.5",
+          "type": "video",
+          "icon": "📺",
+          "description": "Watch Video 9.4 (Systems to Save Your Brain), then unlock and complete Video 9.5 (Mastering Focus)."
+        },
+        {
+          "id": "focus-pod",
+          "name": "Focus Study Pod Challenge",
+          "type": "activity",
+          "icon": "🎧",
+          "description": "Enter the arched focus pod, calibrate optimal deep work conditions, and complete a high-focus concentration sprint."
+        },
+        {
+          "id": "task-cards",
+          "name": "Task Cards Station",
+          "type": "activity",
+          "icon": "🗂️",
+          "description": "Deconstruct a daunting multi-step academic project into logical, sequenced milestone cards on the front-left study table."
+        },
+        {
+          "id": "beat-distractions",
+          "name": "Beat Distractions Station (Headphones & Phone)",
+          "type": "activity",
+          "icon": "📵",
+          "description": "Deploy the noise-cancelling protocol and phone boundary rules on the front-right round table to shield attention."
+        },
+        {
+          "id": "reward-cabinet",
+          "name": "Library Reward Cabinet",
+          "type": "reward",
+          "icon": "🔐",
+          "description": "Unlocks after completing both compulsory TV videos and the 3 library activities (Focus Pod, Task Cards, Beat Distractions)."
+        }
+      ],
+      "hints": {
+        "default": "Explore the Modern School Library! Watch TV Videos 9.4 & 9.5, challenge yourself in the Focus Pod, sequence your Task Cards, and silence distractions.",
+        "tv": "Turn on the central Knowledge Box TV to watch Video 9.4: Systems to Save Your Brain, then complete Video 9.5: Mastering Focus.",
+        "focusPod": "Step inside the blue Focus Study Pod on the right to test your concentration stamina without getting distracted.",
+        "taskCards": "Inspect the wooden card station on the front-left study table to arrange task steps in logical order.",
+        "beatDistractions": "Examine the headphones and smartphone on the front-right table to identify distractions and configure your focus shield.",
+        "cabinet": "Complete both compulsory TV videos and all 3 activities to unlock the golden Reward Cabinet on the far right!"
+      }
+    },
+    {
+      "id": "wall-4",
+      "wallNumber": 4,
+      "title": "The Principal's Office (Final Chamber)",
+      "theme": "Strategic Accountability: Tracking Progress & Plan B Contingencies",
+      "objective": "Final Chamber: Track your progress, prepare for unexpected challenges, obtain the Golden Exit Key, and unlock the Final Exit Door to complete the Academy journey!",
+      "isUnlocked": false,
+      "isCompleted": false,
+      "thumbnail": "assets/office_reference.jpg",
+      "description": "The executive office where overall execution metrics, contingency fallback protocols, and final graduation mastery are evaluated.",
+      "stations": [
+        {
+          "id": "progress-tracker",
+          "name": "Progress Tracker Board",
+          "type": "dashboard",
+          "icon": "📊",
+          "description": "Audit your full academy journey: track 7 compulsory videos, activities, 1500+ XP, and final exit status."
+        },
+        {
+          "id": "tv-videos",
+          "name": "Knowledge Box TV: Compulsory Videos 9.6 & 9.7",
+          "type": "video",
+          "icon": "📺",
+          "description": "Watch Video 9.6 (Tracking Progress), then unlock and complete Video 9.7 (Planning for Problems)."
+        },
+        {
+          "id": "plan-b",
+          "name": "Plan B Noticeboard",
+          "type": "activity",
+          "icon": "💡",
+          "description": "Master contingency protocols when plans go wrong: Pause & breathe, reassess, and pivot to a resilient Plan B."
+        },
+        {
+          "id": "assessment",
+          "name": "Assessment Area (Module 9 Final Exam)",
+          "type": "assessment",
+          "icon": "🎓",
+          "description": "Score at least 4/5 (80%) on the comprehensive Module 9 capstone assessment on execution, friction management, and focus."
+        },
+        {
+          "id": "reward-cabinet",
+          "name": "Principal's Reward Cabinet",
+          "type": "reward",
+          "icon": "🔐",
+          "description": "Unlocks after completing both TV videos, the Plan B activity, and the Final Assessment. Contains the Golden Exit Key."
+        },
+        {
+          "id": "exit-door",
+          "name": "Final Exit Door & Final Clue",
+          "type": "exit",
+          "icon": "🚪",
+          "description": "The grand golden archway to graduation. Requires the Golden Exit Key from the Principal's Reward Cabinet."
+        }
+      ],
+      "hints": {
+        "default": "Welcome to the Principal's Office! Audit your Progress Tracker, watch TV Videos 9.6 & 9.7, formulate your Plan B, pass the Final Assessment, collect the Golden Exit Key, and unlock the Final Exit Door.",
+        "progress": "Click the Progress Tracker board on the left to review your 7 videos, completed activities, and total XP.",
+        "tv": "Turn on the center Knowledge Box TV to watch Video 9.6: Tracking Progress, then complete Video 9.7: Planning for Problems.",
+        "planB": "Inspect the Plan B corkboard to practice the 4-phase contingency protocol when life disrupts your schedule.",
+        "assessment": "Click the Assessment Area board beneath Plan B to take the comprehensive Module 9 Final Assessment.",
+        "cabinet": "Complete both TV videos, Plan B, and the Final Assessment to unlock the golden Reward Cabinet and collect the Golden Exit Key!",
+        "exitDoor": "Use the Golden Exit Key to unlock the Final Exit Door and graduate!"
+      }
+    }
+  ],
+  "rewards": {
+    "manifesto": {
+      "id": "manifesto",
+      "name": "Discipline Manifesto",
+      "wall": 1,
+      "icon": "📜",
+      "rarity": "Common",
+      "description": "A foundational pledge: \"Action precedes motivation. Small daily disciplines create monumental outcomes.\""
+    },
+    "time-master-badge": {
+      "id": "time-master-badge",
+      "name": "Time Master Badge",
+      "wall": 1,
+      "icon": "🎖️",
+      "rarity": "Rare",
+      "description": "Awarded for mastering the Eisenhower Matrix and prioritizing high-leverage focus blocks."
+    },
+    "study-checklist": {
+      "id": "study-checklist",
+      "name": "Frictionless Desk Blueprint",
+      "wall": 1,
+      "icon": "📐",
+      "rarity": "Uncommon",
+      "description": "A diagram of an optimized study desk devoid of digital and physical distractions."
+    },
+    "clock-key": {
+      "id": "clock-key",
+      "name": "Antique Clock Key",
+      "wall": 1,
+      "icon": "🗝️",
+      "rarity": "Epic",
+      "description": "A heavy brass key forged with clockwork gears. Unlocks the Wall 1 Mastery Assessment."
+    },
+    "wall1-certificate": {
+      "id": "wall1-certificate",
+      "name": "Wall 1 Execution Certificate",
+      "wall": 1,
+      "icon": "🏆",
+      "rarity": "Epic",
+      "description": "Official credential verifying mastery of The Forgotten Classroom discipline principles."
+    },
+    "healthy-habits-badge": {
+      "id": "healthy-habits-badge",
+      "name": "Healthy Habits Mastery Badge",
+      "wall": 2,
+      "icon": "📌",
+      "rarity": "Rare",
+      "description": "Awarded for mastering the 5 daily health pillars (Drink Water, Eat Well, Sleep Enough, Be Active, Stay Positive) on the Canteen Noticeboard."
+    },
+    "two-minute-token": {
+      "id": "two-minute-token",
+      "name": "Two-Minute Momentum Token",
+      "wall": 2,
+      "icon": "⏱️",
+      "rarity": "Rare",
+      "description": "A reminder forged in brass: When starting is difficult, shrink the activation hurdle to under 120 seconds."
+    },
+    "canteen-flask": {
+      "id": "canteen-flask",
+      "name": "Canteen Momentum Flask",
+      "wall": 2,
+      "icon": "🧪",
+      "rarity": "Epic",
+      "description": "The golden thermal flask retrieved from the locked Canteen Reward Cabinet."
+    },
+    "study-system-card": {
+      "id": "study-system-card",
+      "name": "Daily Study System Blueprint",
+      "wall": 3,
+      "icon": "📋",
+      "rarity": "Rare",
+      "description": "A 4-pillar execution protocol: Plan study time, Set achievable goals, Take short breaks, and Review & reflect."
+    },
+    "focus-pod-token": {
+      "id": "focus-pod-token",
+      "name": "Deep Focus Sanctuary Token",
+      "wall": 3,
+      "icon": "🎧",
+      "rarity": "Rare",
+      "description": "Awarded for completing the high-focus concentration sprint inside the library Focus Study Pod."
+    },
+    "task-decomposition-badge": {
+      "id": "task-decomposition-badge",
+      "name": "Task Decomposition Badge",
+      "wall": 3,
+      "icon": "🗂️",
+      "rarity": "Rare",
+      "description": "Awarded for deconstructing large, overwhelming academic milestones into actionable bite-sized cards."
+    },
+    "distraction-shield-token": {
+      "id": "distraction-shield-token",
+      "name": "Distraction Shield Token",
+      "wall": 3,
+      "icon": "📵",
+      "rarity": "Rare",
+      "description": "Awarded for mastering environmental attention shields, headphone isolation, and phone boundaries."
+    },
+    "library-focus-key": {
+      "id": "library-focus-key",
+      "name": "Library Deep Focus Trophy Key",
+      "wall": 3,
+      "icon": "🏆",
+      "rarity": "Epic",
+      "description": "The illuminated golden showcase key retrieved from the Library Reward Cabinet."
+    },
+    "plan-b-token": {
+      "id": "plan-b-token",
+      "name": "Plan B Resilience Token",
+      "wall": 4,
+      "icon": "💡",
+      "rarity": "Rare",
+      "description": "Awarded for mastering the 4-phase contingency protocol: Pause & breathe, reassess, and pivot to an actionable fallback plan."
+    },
+    "module9-honours-certificate": {
+      "id": "module9-honours-certificate",
+      "name": "Module 9 Honours Credential",
+      "wall": 4,
+      "icon": "🎓",
+      "rarity": "Epic",
+      "description": "Certified graduation credential demonstrating comprehensive mastery of Discipline to Execute curriculum."
+    },
+    "principal-crest": {
+      "id": "principal-crest",
+      "name": "The Principal's Golden Master Crest",
+      "wall": 4,
+      "icon": "🏆",
+      "rarity": "Legendary",
+      "description": "The highest honour awarded by the academy, retrieved from the illuminated glass showcase in the Principal's Office."
+    },
+    "golden-exit-key": {
+      "id": "golden-exit-key",
+      "name": "Golden Exit Key",
+      "wall": 4,
+      "icon": "🗝️",
+      "rarity": "Legendary",
+      "description": "The master key retrieved from the Principal's Reward Cabinet. Unlocks the Final Exit Door to complete the Academy journey!"
+    },
+    "grand-graduation-key": {
+      "id": "grand-graduation-key",
+      "name": "The Last Bell Master Key",
+      "wall": 4,
+      "icon": "🗝️",
+      "rarity": "Legendary",
+      "description": "The master golden key decrypted from the Final Clue board. Unlocks the heavy arched door to complete the entire escape room!"
+    }
+  },
+  "videos": {
+    "wall1": "/games/shared-assets/lesson-video.mp4",
+    "video92": "/games/shared-assets/lesson-video.mp4",
+    "video93": "/games/shared-assets/lesson-video.mp4",
+    "video94": "/games/shared-assets/lesson-video.mp4",
+    "video95": "/games/shared-assets/lesson-video.mp4",
+    "video96": "/games/shared-assets/lesson-video.mp4",
+    "video97": "/games/shared-assets/lesson-video.mp4"
+  }
+}

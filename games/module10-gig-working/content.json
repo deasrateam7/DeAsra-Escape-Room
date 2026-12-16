@@ -1,0 +1,389 @@
+{
+  "memoryCards": [
+    {
+      "id": 1,
+      "text": "Depends on one employer.",
+      "target": "job",
+      "explanation": "Job Security: Relying on a single employer puts 100% of your livelihood in one company’s hands."
+    },
+    {
+      "id": 2,
+      "text": "Skills can be used for multiple clients.",
+      "target": "skill",
+      "explanation": "Skill Security: Your capabilities are portable assets you can offer to many clients."
+    },
+    {
+      "id": 3,
+      "text": "Income may stop if the employer removes the job.",
+      "target": "job",
+      "explanation": "Job Security: If a role is downsized or eliminated, your income stops immediately."
+    },
+    {
+      "id": 4,
+      "text": "Skills remain useful even if one client leaves.",
+      "target": "skill",
+      "explanation": "Skill Security: Losing one client only reduces a portion of income — your skills keep earning."
+    },
+    {
+      "id": 5,
+      "text": "Ability to solve problems for different people.",
+      "target": "skill",
+      "explanation": "Skill Security: Problem-solving versatility keeps you valuable across industries and markets."
+    },
+    {
+      "id": 6,
+      "text": "Reliance on a single company.",
+      "target": "job",
+      "explanation": "Job Security: Depending on one company’s stability limits your independence and control."
+    }
+  ],
+  "producerManagerTasks": [
+    {
+      "id": "pm1",
+      "text": "Completing client projects",
+      "role": "producer",
+      "note": "Delivering the core project work is your Producer hat."
+    },
+    {
+      "id": "pm2",
+      "text": "Creating content & deliverables",
+      "role": "producer",
+      "note": "Crafting the actual output for clients is Producer work."
+    },
+    {
+      "id": "pm3",
+      "text": "Delivering services to clients",
+      "role": "producer",
+      "note": "Executing your craft directly for clients is Producer work."
+    },
+    {
+      "id": "pm4",
+      "text": "Scheduling work & deadlines",
+      "role": "manager",
+      "note": "Planning timelines and capacity is your Manager hat."
+    },
+    {
+      "id": "pm5",
+      "text": "Marketing & pitching for clients",
+      "role": "manager",
+      "note": "Growing your client pipeline is a Manager responsibility."
+    },
+    {
+      "id": "pm6",
+      "text": "Invoicing & tracking payments",
+      "role": "manager",
+      "note": "Handling billing and cashflow is Manager work."
+    },
+    {
+      "id": "pm7",
+      "text": "Managing client deadlines",
+      "role": "manager",
+      "note": "Coordinating milestones and expectations is Manager work."
+    }
+  ],
+  "incomeSources": [
+    {
+      "id": "monthly_retainer",
+      "label": "Monthly retainer",
+      "target": "steady",
+      "desc": "Steady Stream: Predictable monthly income from ongoing client work."
+    },
+    {
+      "id": "one_off_project",
+      "label": "One-off project",
+      "target": "project",
+      "desc": "Project Stream: Milestone-based gigs that boost revenue."
+    },
+    {
+      "id": "digital_referrals",
+      "label": "Digital products or referrals",
+      "target": "passive",
+      "desc": "Passive/Side Stream: Templates, guides, or referral commissions."
+    }
+  ],
+  "weeklyTasks": [
+    {
+      "id": "client_work",
+      "label": "💻 Client Work",
+      "color": "#3498db"
+    },
+    {
+      "id": "marketing",
+      "label": "📣 Marketing",
+      "color": "#9b59b6"
+    },
+    {
+      "id": "invoicing",
+      "label": "🧾 Invoicing",
+      "color": "#f39c12"
+    },
+    {
+      "id": "breaks",
+      "label": "☕ Rest & Breaks",
+      "color": "#2ecc71"
+    }
+  ],
+  "moneySeparationItems": [
+    {
+      "id": "m1",
+      "text": "Client invoice payment (₹45,000)",
+      "target": "business",
+      "note": "All client revenue lands in the Business account first!"
+    },
+    {
+      "id": "m2",
+      "text": "Protected Tax Reserve (15%)",
+      "target": "business",
+      "note": "Tax money belongs to the government — keep it locked in Business reserves."
+    },
+    {
+      "id": "m3",
+      "text": "Design software & laptop upgrade",
+      "target": "business",
+      "note": "Work tools and business expenses are paid from Business money."
+    },
+    {
+      "id": "m4",
+      "text": "Fixed monthly owner salary draw",
+      "target": "personal",
+      "note": "Pay yourself a predictable monthly draw into your Personal account."
+    },
+    {
+      "id": "m5",
+      "text": "Home rent & family groceries",
+      "target": "personal",
+      "note": "Household living costs come strictly from Personal money."
+    },
+    {
+      "id": "m6",
+      "text": "Personal emergency & family savings",
+      "target": "personal",
+      "note": "Personal goals and household savings stay in your Personal unit."
+    }
+  ],
+  "digitalToolsPurposes": [
+    {
+      "id": "purpose_invoicing",
+      "label": "Create bills, track client payments & send reminders",
+      "target": "invoicing",
+      "note": "Invoicing Tools ensure you get paid accurately and on time."
+    },
+    {
+      "id": "purpose_pm",
+      "label": "Organize tasks, milestones & client deadlines",
+      "target": "pm",
+      "note": "Project Management Tools prevent missed deadlines and chaos."
+    },
+    {
+      "id": "purpose_autotax",
+      "label": "Set aside tax reserves & track deductible expenses",
+      "target": "autotax",
+      "note": "Auto-Tax Tools protect you from surprise tax bills."
+    }
+  ],
+  "familyOptions": [
+    {
+      "id": "fam_good",
+      "text": "Share a simple monthly budget, show your client pipeline, and celebrate small wins.",
+      "correct": true,
+      "feedback": "Your family smiles with relief: seeing a clear budget, active client pipeline, and steady small wins turns their worry into real support!"
+    },
+    {
+      "id": "fam_risk",
+      "text": "Explain all the risks of freelancing and avoid talking about income.",
+      "correct": false,
+      "feedback": "Focusing only on risks without sharing your plan leaves your family even more anxious. Try showing concrete structure!"
+    },
+    {
+      "id": "fam_secret",
+      "text": "Keep your independent career a secret until you make a lot of money.",
+      "correct": false,
+      "feedback": "Hiding your journey creates stress and cuts off emotional support from people who care about you."
+    }
+  ],
+  "knowledgeBoxes": {
+    "1": {
+      "id": 1,
+      "videoUrl": "../shared-assets/lesson-video.mp4",
+      "passingScore": 70,
+      "videoNotice": "This is CC0 demonstration footage because the archive did not include topic-specific video. Replace its videoUrl with the Gig Working lesson video when available.",
+      "boxName": "Knowledge Box 10.1",
+      "videoTitle": "Module 10.1 – The Mindset: From Job Security to CEO of You Inc.",
+      "videoTopic": "MODULE 10.1 • THE MINDSET",
+      "hasQuiz": true,
+      "slides": [
+        {
+          "icon": "🧠",
+          "title": "1. Job Security vs Skill Security",
+          "text": "Traditional job security relies on a single employer. Skill security comes from portable problem-solving abilities that serve multiple clients."
+        },
+        {
+          "icon": "💼",
+          "title": "2. You Are the CEO of You Inc.",
+          "text": "Independent professionals do more than deliver client work (Producer) — they also schedule, market, invoice, and plan growth (Manager)."
+        },
+        {
+          "icon": "🧭",
+          "title": "3. Build Your Portfolio & Proof of Work",
+          "text": "Combine steady retainers, project gigs, and passive streams — backed by visible proof of work that earns client trust."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What is the core difference between Job Security and Skill Security?",
+          "options": [
+            "Job security depends on one employer, while skill security relies on transferable skills you can offer to many clients",
+            "Job security requires learning new tools, while skill security never changes",
+            "Job security pays more than skill security in every industry",
+            "There is no difference between the two"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Job security ties your income to one company, whereas Skill Security stays with you across clients."
+        },
+        {
+          "question": "Why does Skill Security protect you even if one client stops working with you?",
+          "options": [
+            "Because the government pays your lost client fee",
+            "Because your skills remain valuable to other clients and new problems you can solve",
+            "Because you never need to market yourself again",
+            "Because all contracts last forever"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "When you own marketable skills, losing one client does not stop your entire career."
+        },
+        {
+          "question": "In a gig career, why must you think like the CEO of \"You Inc.\"?",
+          "options": [
+            "So you only do creative tasks and ignore invoicing",
+            "So you manage your mindset, clients, finances, and time intentionally like a business",
+            "So you stop setting working hours",
+            "So you depend on a single employer"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Treating yourself as You Inc. ensures both great delivery and sustainable business operations."
+        }
+      ],
+      "reward": {
+        "id": "past_portal_core",
+        "name": "Past Portal Time Core",
+        "icon": "🔵",
+        "type": "portal_core",
+        "desc": "Unlocked after mastering Skill Security and Module 10.1."
+      },
+      "xpAward": 200,
+      "passingScore": 70
+    },
+    "2": {
+      "id": 2,
+      "videoUrl": "../shared-assets/lesson-video.mp4",
+      "videoNotice": "This is CC0 demonstration footage because the archive did not include topic-specific video. Replace its videoUrl with the Gig Working lesson video when available.",
+      "boxName": "Knowledge Box 10.2",
+      "videoTitle": "Module 10.2 – Money & Resources: Mastering Irregular Income",
+      "videoTopic": "MODULE 10.2 • MONEY & RESOURCES",
+      "hasQuiz": false,
+      "slides": [
+        {
+          "icon": "📈",
+          "title": "1. Navigating Feast and Famine",
+          "text": "Gig income comes in waves. Saving surplus during Feast months keeps you calm and debt-free during Famine months."
+        },
+        {
+          "icon": "🏺",
+          "title": "2. Build a 3–6 Month Buffer Fund",
+          "text": "A dedicated safety reserve covering 3–6 months of essential expenses gives you freedom to say no to bad clients."
+        },
+        {
+          "icon": "💼",
+          "title": "3. Separate Business & Personal Money",
+          "text": "Keep client revenue, taxes, and business tools separate from personal living expenses — and pay yourself a steady owner draw."
+        }
+      ],
+      "reward": {
+        "id": "future_portal_core",
+        "name": "Future Portal Time Core",
+        "icon": "🟡",
+        "type": "portal_core",
+        "desc": "Unlocked after completing Financial Stability and Module 10.2."
+      },
+      "xpAward": 200
+    }
+  },
+  "finalMCQs": [
+    {
+      "question": "1. Which statement best describes Skill Security in gig working?",
+      "options": [
+        "Relying on one company to keep your role safe forever",
+        "Holding adaptable skills that solve problems for multiple clients",
+        "Avoiding new technology so your routine stays simple",
+        "Waiting for an employer to assign your next task"
+      ],
+      "correct": 1,
+      "explanation": "Skill Security comes from portable, in-demand skills that stay useful across multiple clients."
+    },
+    {
+      "question": "2. As CEO of You Inc., which activity belongs to the \"Manager\" role rather than the \"Producer\" role?",
+      "options": [
+        "Designing a logo or writing an article for a client",
+        "Delivering a coding sprint deliverable",
+        "Invoicing clients, marketing services, and scheduling deadlines",
+        "Editing a client video"
+      ],
+      "correct": 2,
+      "explanation": "Invoicing, marketing, and scheduling are Manager responsibilities that keep You Inc. running."
+    },
+    {
+      "question": "3. Which combination represents a healthy, diversified gig Income Portfolio?",
+      "options": [
+        "Only one-off projects with zero repeat clients",
+        "Steady Stream (retainers) + Project Stream (one-off gigs) + Passive/Side Stream (digital products/referrals)",
+        "Spending all income from one client without seeking others",
+        "Relying purely on unpaid favors"
+      ],
+      "correct": 1,
+      "explanation": "Combining Steady, Project, and Passive/Side streams protects you from single-source risk."
+    },
+    {
+      "question": "4. What is the smartest action during a high-income \"Feast\" month?",
+      "options": [
+        "Upgrade your lifestyle immediately and spend 100% of the surplus",
+        "Move surplus into your 3–6 month Buffer Fund and protect tax reserves",
+        "Stop marketing because you have enough money for this week",
+        "Mix all client revenue with personal cash so it feels larger"
+      ],
+      "correct": 1,
+      "explanation": "Transferring Feast surplus into a Buffer Fund and protecting taxes prevents Famine-month panic."
+    },
+    {
+      "question": "5. Why should independent workers separate Business Money from Personal Money?",
+      "options": [
+        "To protect tax reserves & business expenses and pay themselves a steady personal draw",
+        "Because banks do not allow gig workers to have personal accounts",
+        "So they can spend tax money on personal vacations",
+        "To avoid tracking income altogether"
+      ],
+      "correct": 0,
+      "explanation": "Separating accounts keeps taxes, business costs, and personal spending crystal clear."
+    },
+    {
+      "question": "6. Beyond money, what helps build long-term stability in an independent career?",
+      "options": [
+        "Working in total isolation and keeping your work secret from family",
+        "Digital tools (invoicing, PM, auto-tax), transparent family communication, and a strong support network",
+        "Accepting overlapping deadlines without breaks",
+        "Skipping contracts and invoices to save time"
+      ],
+      "correct": 1,
+      "explanation": "Tools, honest family communication (budget + pipeline + small wins), and peer support create lasting stability."
+    }
+  ],
+  "assessment": {
+    "passingScore": 70,
+    "description": "Answer all six final questions. Score at least 70% (5/6 correct) to unlock the Future and earn the InspireBIZ CEO Pass."
+  }
+}

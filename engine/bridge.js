@@ -127,6 +127,28 @@
         }
       }, 400);
     }
+
+    if (signal === 'discipline') {
+      var disciplineTimer = window.setInterval(function () {
+        var state = window.gameState && window.gameState.state;
+        var finalWall = state && state.wallsStatus && state.wallsStatus['wall-4'];
+        if (finalWall && finalWall.completed === true) {
+          window.clearInterval(disciplineTimer);
+          notify();
+        }
+      }, 400);
+    }
+
+    if (signal === 'gig-working') {
+      var gigWorkingTimer = window.setInterval(function () {
+        var state = window.gameState && window.gameState.state;
+        var finalPortal = state && state.portals && state.portals[4];
+        if (finalPortal && finalPortal.finalCompleted === true) {
+          window.clearInterval(gigWorkingTimer);
+          notify();
+        }
+      }, 400);
+    }
   }
 
   if (document.readyState === 'loading') {

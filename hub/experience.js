@@ -46,7 +46,10 @@
   function setFrameAspectRatio(image, frame) {
     function update() {
       if (image.naturalWidth && image.naturalHeight) {
+        var ratio = image.naturalWidth / image.naturalHeight;
         frame.style.aspectRatio = image.naturalWidth + ' / ' + image.naturalHeight;
+        frame.style.width = 'min(100vw, calc(100vh * ' + ratio + '))';
+        frame.style.height = 'min(100vh, calc(100vw / ' + ratio + '))';
       }
     }
     if (image.complete) update();
@@ -62,7 +65,7 @@
     byId('scene-kicker').textContent = 'Central Lobby';
     byId('scene-title').textContent = scene.title;
     byId('progress-line').textContent = 'Hall ' + (currentScene + 1) + ' of ' +
-      scenes.length + ' · seven game modules';
+      scenes.length + ' · ' + window.INSPIRE_ROOMS.length + ' game rooms';
 
     for (var i = 0; i < images.length; i++) {
       var imageScene = scenes[i];
@@ -97,6 +100,10 @@
         : status.replace('_', '-');
       statusBadge.className = 'door-status status-' + statusClass;
       statusBadge.textContent = doorStatus(room, anotherRoomActive);
+      var doorName = document.createElement('span');
+      doorName.className = 'door-name';
+      doorName.textContent = door.label;
+      button.appendChild(doorName);
       button.appendChild(statusBadge);
       button.addEventListener('click', function () {
         openRoom(room.id);
@@ -108,7 +115,7 @@
     byId('active-room-note').textContent = activeRoom &&
       progress.get(activeRoomId) === 'in_progress'
       ? 'Module ' + activeRoom.module + ' is in progress. Resume it before choosing another door.'
-      : 'Choose a door to enter one of the seven game modules.';
+      : 'Choose a door to enter one of the ' + window.INSPIRE_ROOMS.length + ' game rooms.';
     var summary = progress.summary();
     byId('lobby-progress').textContent = summary.completedCount + ' of ' +
       summary.total + ' modules complete';
@@ -116,6 +123,38 @@
 
   function showMap() {
     if (progress.get('introduction') !== 'completed') return;
+
+    var roomList = byId('map-room-list');
+    while (roomList.firstChild) roomList.removeChild(roomList.firstChild);
+    window.INSPIRE_ROOMS.forEach(function (room) {
+      var status = progress.get(room.id);
+      var anotherRoomActive = activeRoomId && activeRoomId !== room.id &&
+        progress.get(activeRoomId) === 'in_progress';
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'map-room-card';
+      button.disabled = status === 'locked' || anotherRoomActive;
+      button.setAttribute('aria-label', 'Module ' + room.module + ' — ' + room.name +
+        ', ' + (anotherRoomActive ? 'Locked — another room is in progress' : roomStatus(room)));
+
+      var module = document.createElement('span');
+      module.className = 'map-room-module';
+      module.textContent = 'Module ' + room.module;
+      var name = document.createElement('span');
+      name.className = 'map-room-name';
+      name.textContent = room.name;
+      var badge = document.createElement('span');
+      badge.className = 'map-room-status';
+      badge.textContent = doorStatus(room, anotherRoomActive);
+
+      button.appendChild(module);
+      button.appendChild(name);
+      button.appendChild(badge);
+      button.addEventListener('click', function () {
+        openRoom(room.id);
+      });
+      roomList.appendChild(button);
+    });
 
     document.querySelectorAll('.map-zone').forEach(function (button) {
       var room = window.inspireRoomById(button.getAttribute('data-room-id'));

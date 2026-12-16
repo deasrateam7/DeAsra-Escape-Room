@@ -15,6 +15,15 @@
       mapZone: 'room1'
     },
     {
+      id: 'discipline',
+      name: 'Discipline to Execute',
+      module: 9,
+      entry: 'games/module0-discipline/dist/index.html',
+      signal: 'discipline',
+      required: true,
+      mapZone: 'discipline'
+    },
+    {
       id: 'relationship',
       name: 'Relationship Management',
       module: 5,
@@ -60,6 +69,15 @@
       mapZone: 'finance'
     },
     {
+      id: 'gig-working',
+      name: 'Gig Working: The Time Machine',
+      module: 10,
+      entry: 'games/module10-gig-working/index.html',
+      signal: 'gig-working',
+      required: true,
+      mapZone: 'gig-working'
+    },
+    {
       id: 'problem-solving',
       name: 'Broken Startup',
       module: 6,
@@ -77,7 +95,7 @@
       image: 'Lobby/assets/doors-growth.png',
       layout: 'three',
       doors: [
-        { roomId: 'introduction', label: 'Discipline to Execute' },
+        { roomId: 'discipline', label: 'Discipline to Execute' },
         { roomId: 'relationship', label: 'Relationship Management' },
         { roomId: 'money', label: 'Personal Money Management' }
       ]
@@ -90,7 +108,7 @@
       doors: [
         { roomId: 'problem-solving', label: 'Analytical Skills' },
         { roomId: 'mindset', label: 'AI in Productivity' },
-        { roomId: 'cashflow', label: 'Gig Working' }
+        { roomId: 'gig-working', label: 'Gig Working' }
       ]
     },
     {
@@ -113,6 +131,7 @@
     branding: { action: 'room', roomId: 'branding' },
     money: { action: 'room', roomId: 'money' },
     cashflow: { action: 'room', roomId: 'cashflow' },
+    'gig-working': { action: 'room', roomId: 'gig-working' },
     relationship: { action: 'room', roomId: 'relationship' },
     'problem-solving': { action: 'room', roomId: 'problem-solving' }
   };

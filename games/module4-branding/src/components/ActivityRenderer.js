@@ -6,6 +6,43 @@
 
 import { PAVILIONS_DATA } from '../data/pavilionsData.js';
 
+function hasWatchedEightyPercent(player) {
+  if (!player || !Number.isFinite(player.duration) || player.duration <= 1) return false;
+  let watchedSeconds = 0;
+  for (let i = 0; i < player.played.length; i++) {
+    watchedSeconds += player.played.end(i) - player.played.start(i);
+  }
+  return watchedSeconds >= Math.min(player.duration * 0.8, player.duration - 1);
+}
+
+function bindVideoWatchGate(player, button, statusText, isVerified) {
+  const update = () => {
+    const verified = isVerified();
+    const canVerify = verified || hasWatchedEightyPercent(player);
+    if (button) button.disabled = !canVerify;
+    if (!verified && canVerify && statusText) {
+      statusText.textContent = '✓ 80% watched — ready to verify';
+      statusText.className = 'text-xs text-emerald-400 font-bold';
+    }
+  };
+
+  if (player) {
+    player.addEventListener('timeupdate', update);
+    player.addEventListener('ended', update);
+  }
+  update();
+
+  return () => {
+    if (isVerified()) return true;
+    if (hasWatchedEightyPercent(player)) return true;
+    if (statusText) {
+      statusText.textContent = 'Watch at least 80% of the video before verifying it.';
+      statusText.className = 'text-xs text-rose-300 font-bold';
+    }
+    return false;
+  };
+}
+
 export function renderStationActivityModal(stationId, state) {
   // Find station across pavilions
   let targetStation = null;
@@ -90,11 +127,6 @@ function renderSpecificActivityBody(station, isCompleted) {
     // 1. VIDEO THEATERS: "You Are the Brand" & "Discover Yourself"
     // =========================================================================
     case 'video-theater': {
-      let savedUrls = {};
-      try {
-        savedUrls = JSON.parse(localStorage.getItem('carnival_video_sources') || '{}');
-      } catch (e) {}
-
       let watchedVideos = [];
       try {
         watchedVideos = JSON.parse(localStorage.getItem('carnival_watched_videos') || '[]');
@@ -103,8 +135,8 @@ function renderSpecificActivityBody(station, isCompleted) {
       const activeVidIdx = 0; // Default to first video
       const vid0 = station.videos[0];
       const vid1 = station.videos[1];
-      const url0 = savedUrls[vid0.id] || vid0.defaultUrl;
-      const url1 = savedUrls[vid1.id] || vid1.defaultUrl;
+      const url0 = vid0.defaultUrl;
+      const url1 = vid1.defaultUrl;
 
       return `
         <div class="video-theater-module space-y-4" id="videoTheaterContainer" data-active-idx="0">
@@ -154,31 +186,6 @@ function renderSpecificActivityBody(station, isCompleted) {
               <ul id="activeVideoTakeaways" class="text-[11px] text-slate-200 space-y-1 pl-4 list-disc">
                 ${vid0.keyTakeaways.map(t => `<li>${t}</li>`).join('')}
               </ul>
-            </div>
-
-            <!-- Editable Video Source URL Box (Custom Placeholder) -->
-            <div class="pt-2 border-t border-amber-500/20 space-y-1.5">
-              <div class="flex items-center justify-between">
-                <label class="text-[11px] font-bold text-amber-300 flex items-center gap-1">
-                  <span>⚙️</span> Editable Video Source URL (Placeholder):
-                </label>
-                <span class="text-[10px] text-slate-400 font-mono">Custom MP4 / WebM / Stream</span>
-              </div>
-              <div class="flex gap-2">
-                <input 
-                  type="text" 
-                  id="inputVideoSourceUrl" 
-                  class="activity-input-box text-xs py-1.5 flex-1 font-mono" 
-                  value="${url0}" 
-                  placeholder="https://your-domain.com/path-to-video.mp4" 
-                />
-                <button id="btnSaveVideoUrl" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-black text-xs font-bold transition shrink-0">
-                  Save Source
-                </button>
-              </div>
-              <div id="videoSourceSavedToast" class="text-[10px] text-emerald-400 hidden font-semibold">
-                ✓ Video source link updated and saved to local settings!
-              </div>
             </div>
 
             <!-- Mark as Watched Button -->
@@ -481,7 +488,7 @@ function renderSpecificActivityBody(station, isCompleted) {
                 ‹ Previous
               </button>
               <div class="text-[11px] text-slate-400 font-mono" id="mcqPaginationText">
-                1 / 10
+                1 / ${station.questions.length}
               </div>
               <button id="btnNextQuestion" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-400 text-black text-xs font-bold hover:scale-102 transition shadow">
                 Next Question ➔
@@ -490,7 +497,7 @@ function renderSpecificActivityBody(station, isCompleted) {
 
           </div>
 
-          <!-- Final Score Summary Plaque (Rendered dynamically when 10 answered) -->
+          <!-- Final score summary is rendered after every question is answered. -->
           <div id="mcqFinalScoreBoard" class="hidden p-4 rounded-xl border space-y-3 text-center">
             <!-- Dynamic final assessment card -->
           </div>
@@ -503,18 +510,13 @@ function renderSpecificActivityBody(station, isCompleted) {
     // WALL 2: DIGITAL IDENTITY STATIONS
     // =========================================================================
     case 'digital-intro-video': {
-      let savedUrls = {};
-      try {
-        savedUrls = JSON.parse(localStorage.getItem('carnival_video_sources') || '{}');
-      } catch (e) {}
-
       let watchedVideos = [];
       try {
         watchedVideos = JSON.parse(localStorage.getItem('carnival_watched_videos') || '[]');
       } catch (e) {}
 
       const vid = station.video;
-      const activeUrl = savedUrls[vid.id] || vid.defaultUrl;
+      const activeUrl = vid.defaultUrl;
       const isWatched = watchedVideos.includes(vid.id);
 
       return `
@@ -598,31 +600,6 @@ function renderSpecificActivityBody(station, isCompleted) {
               <ul class="text-[11px] text-slate-200 space-y-1 pl-4 list-disc">
                 ${vid.keyTakeaways.map(t => `<li>${t}</li>`).join('')}
               </ul>
-            </div>
-
-            <!-- Editable Video Source URL Box -->
-            <div class="pt-2 border-t border-emerald-500/20 space-y-1.5">
-              <div class="flex items-center justify-between">
-                <label class="text-[11px] font-bold text-emerald-300 flex items-center gap-1">
-                  <span>⚙️</span> Editable Video Source URL (Placeholder):
-                </label>
-                <span class="text-[10px] text-slate-400 font-mono">Custom MP4 / WebM / Stream</span>
-              </div>
-              <div class="flex gap-2">
-                <input 
-                  type="text" 
-                  id="inputDigitalVideoUrl" 
-                  class="activity-input-box text-xs py-1.5 flex-1 font-mono" 
-                  value="${activeUrl}" 
-                  placeholder="https://your-domain.com/path-to-video.mp4" 
-                />
-                <button id="btnSaveDigitalVideoUrl" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold transition shrink-0">
-                  Save Source
-                </button>
-              </div>
-              <div id="digitalVideoSavedToast" class="text-[10px] text-emerald-400 hidden font-semibold">
-                ✓ Video link updated and stored locally!
-              </div>
             </div>
 
             <!-- Mark as Watched Button -->
@@ -1187,18 +1164,13 @@ function renderSpecificActivityBody(station, isCompleted) {
 
     // 2. Video Theatre – Learn
     case 'connection-video': {
-      let savedUrls = {};
-      try {
-        savedUrls = JSON.parse(localStorage.getItem('carnival_video_sources') || '{}');
-      } catch (e) {}
-
       let watchedVideos = [];
       try {
         watchedVideos = JSON.parse(localStorage.getItem('carnival_watched_videos') || '[]');
       } catch (e) {}
 
       const vid = station.video;
-      const activeUrl = savedUrls[vid.id] || vid.defaultUrl;
+      const activeUrl = vid.defaultUrl;
       const isWatched = watchedVideos.includes(vid.id);
 
       return `
@@ -1235,31 +1207,6 @@ function renderSpecificActivityBody(station, isCompleted) {
               <ul class="text-[11px] text-slate-200 space-y-1 pl-4 list-disc">
                 ${vid.keyTakeaways.map(t => `<li>${t}</li>`).join('')}
               </ul>
-            </div>
-
-            <!-- Editable Video Source URL Placeholder -->
-            <div class="pt-2 border-t border-blue-500/20 space-y-1.5">
-              <div class="flex items-center justify-between">
-                <label class="text-[11px] font-bold text-blue-300 flex items-center gap-1">
-                  <span>⚙️</span> Editable Video Source URL (Placeholder):
-                </label>
-                <span class="text-[10px] text-slate-400 font-mono">Custom MP4 / WebM / Stream</span>
-              </div>
-              <div class="flex gap-2">
-                <input 
-                  type="text" 
-                  id="inputConnectionVideoUrl" 
-                  class="activity-input-box text-xs py-1.5 flex-1 font-mono" 
-                  value="${activeUrl}" 
-                  placeholder="https://your-domain.com/path-to-video.mp4" 
-                />
-                <button id="btnSaveConnectionVideoUrl" class="px-3 py-1.5 rounded-lg bg-blue-500 hover:bg-blue-400 text-black text-xs font-bold transition shrink-0">
-                  Save Source
-                </button>
-              </div>
-              <div id="connectionVideoSavedToast" class="text-[10px] text-emerald-400 hidden font-semibold">
-                ✓ Video link updated and stored locally!
-              </div>
             </div>
 
             <!-- Mark as Watched Button -->
@@ -1621,11 +1568,6 @@ function renderSpecificActivityBody(station, isCompleted) {
 
     // 1. Spotlight Introduction – Discover & Video Theatre
     case 'spotlight-intro-video': {
-      let savedUrls = {};
-      try {
-        savedUrls = JSON.parse(localStorage.getItem('carnival_video_sources') || '{}');
-      } catch (e) {}
-
       let watchedVideos = [];
       try {
         watchedVideos = JSON.parse(localStorage.getItem('carnival_watched_videos') || '[]');
@@ -1638,7 +1580,7 @@ function renderSpecificActivityBody(station, isCompleted) {
       } catch (e) {}
 
       const vid = station.video;
-      const activeUrl = savedUrls[vid.id] || vid.defaultUrl;
+      const activeUrl = vid.defaultUrl;
       const isWatched = watchedVideos.includes(vid.id);
       const isIntroAnswered = savedIntroAnswer !== null;
 
@@ -1802,31 +1744,6 @@ function renderSpecificActivityBody(station, isCompleted) {
                 <ul class="text-[11px] text-slate-200 space-y-1 pl-4 list-disc">
                   ${vid.keyTakeaways.map(t => `<li>${t}</li>`).join('')}
                 </ul>
-              </div>
-
-              <!-- Editable Video URL Input -->
-              <div class="pt-2 border-t border-purple-500/20 space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <label class="text-[11px] font-bold text-purple-300 flex items-center gap-1">
-                    <span>⚙️</span> Editable Video Source URL (Placeholder):
-                  </label>
-                  <span class="text-[10px] text-slate-400 font-mono">Custom MP4 / WebM / Stream</span>
-                </div>
-                <div class="flex gap-2">
-                  <input 
-                    type="text" 
-                    id="inputSpotlightVideoUrl" 
-                    class="activity-input-box text-xs py-1.5 flex-1 font-mono" 
-                    value="${activeUrl}" 
-                    placeholder="https://your-domain.com/path-to-video.mp4" 
-                  />
-                  <button id="btnSaveSpotlightVideoUrl" class="px-3 py-1.5 rounded-lg bg-purple-500 hover:bg-purple-400 text-black text-xs font-bold transition shrink-0 cursor-pointer">
-                    Save Source
-                  </button>
-                </div>
-                <div id="spotlightVideoSavedToast" class="text-[10px] text-emerald-400 hidden font-semibold">
-                  ✓ Video link updated and stored locally!
-                </div>
               </div>
 
               <!-- Mark Watched Button -->
@@ -2261,26 +2178,36 @@ export function initStationModalInteractions(stationId, appInstance) {
     const durationEl = document.getElementById('activeVideoDuration');
     const summaryEl = document.getElementById('activeVideoSummary');
     const takeawaysEl = document.getElementById('activeVideoTakeaways');
-    const urlInput = document.getElementById('inputVideoSourceUrl');
-    const saveBtn = document.getElementById('btnSaveVideoUrl');
-    const toast = document.getElementById('videoSourceSavedToast');
     const watchBtn = document.getElementById('btnMarkVideoWatched');
     const statusText = document.getElementById('videoWatchStatusText');
-
-    let savedUrls = {};
-    try {
-      savedUrls = JSON.parse(localStorage.getItem('carnival_video_sources') || '{}');
-    } catch (e) {}
 
     let watchedVideos = [];
     try {
       watchedVideos = JSON.parse(localStorage.getItem('carnival_watched_videos') || '[]');
     } catch (e) {}
 
+    const hasWatchedEnough = () => {
+      if (!player || !Number.isFinite(player.duration) || player.duration <= 0) return false;
+      let watchedSeconds = 0;
+      for (let i = 0; i < player.played.length; i++) {
+        watchedSeconds += player.played.end(i) - player.played.start(i);
+      }
+      return watchedSeconds >= Math.min(player.duration * 0.8, player.duration - 1);
+    };
+
+    const updateWatchEligibility = () => {
+      if (!watchBtn) return;
+      const alreadyWatched = watchedVideos.includes(station.videos[currentVidIdx].id);
+      watchBtn.disabled = !alreadyWatched && !hasWatchedEnough();
+      if (!alreadyWatched && hasWatchedEnough()) {
+        statusText.textContent = '✓ 80% watched — ready to verify';
+        statusText.className = 'text-xs text-emerald-400 font-bold';
+      }
+    };
+
     const updateVideoView = (idx) => {
       currentVidIdx = idx;
       const vid = station.videos[idx];
-      const activeUrl = savedUrls[vid.id] || vid.defaultUrl;
 
       // Update tabs UI
       if (idx === 0) {
@@ -2295,10 +2222,9 @@ export function initStationModalInteractions(stationId, appInstance) {
       durationEl.textContent = `${vid.duration} Masterclass`;
       summaryEl.textContent = vid.summary;
       takeawaysEl.innerHTML = vid.keyTakeaways.map(t => `<li>${t}</li>`).join('');
-      urlInput.value = activeUrl;
 
       if (player) {
-        player.src = activeUrl;
+        player.src = vid.defaultUrl;
         player.load();
       }
 
@@ -2309,33 +2235,26 @@ export function initStationModalInteractions(stationId, appInstance) {
         statusText.textContent = 'Status: Ready to Watch';
         statusText.className = 'text-xs text-slate-400';
       }
+      updateWatchEligibility();
     };
 
     if (tab0) tab0.onclick = () => updateVideoView(0);
     if (tab1) tab1.onclick = () => updateVideoView(1);
 
-    if (saveBtn) {
-      saveBtn.onclick = () => {
-        const vid = station.videos[currentVidIdx];
-        const newUrl = (urlInput.value || '').trim();
-        if (newUrl) {
-          savedUrls[vid.id] = newUrl;
-          localStorage.setItem('carnival_video_sources', JSON.stringify(savedUrls));
-          if (player) {
-            player.src = newUrl;
-            player.load();
-          }
-          if (toast) {
-            toast.classList.remove('hidden');
-            setTimeout(() => toast.classList.add('hidden'), 3500);
-          }
-        }
-      };
+    if (player) {
+      player.addEventListener('timeupdate', updateWatchEligibility);
+      player.addEventListener('ended', updateWatchEligibility);
     }
 
     if (watchBtn) {
+      watchBtn.disabled = !watchedVideos.includes(station.videos[currentVidIdx].id);
       watchBtn.onclick = () => {
         const vid = station.videos[currentVidIdx];
+        if (!watchedVideos.includes(vid.id) && !hasWatchedEnough()) {
+          statusText.textContent = 'Watch at least 80% of the video before verifying it.';
+          statusText.className = 'text-xs text-rose-300 font-bold';
+          return;
+        }
         if (!watchedVideos.includes(vid.id)) {
           watchedVideos.push(vid.id);
           localStorage.setItem('carnival_watched_videos', JSON.stringify(watchedVideos));
@@ -2662,7 +2581,7 @@ export function initStationModalInteractions(stationId, appInstance) {
         });
 
         const percent = Math.round((correctCount / station.questions.length) * 100);
-        const passed = percent >= station.passingScore; // >= 70%
+        const passed = percent >= station.passingScore;
 
         const scoreObj = { score: correctCount, total: station.questions.length, percent, passed };
         localStorage.setItem('carnival_mcq_score', JSON.stringify(scoreObj));
@@ -2676,14 +2595,14 @@ export function initStationModalInteractions(stationId, appInstance) {
         const scoreBoard = document.getElementById('mcqFinalScoreBoard');
         if (scoreBoard) {
           scoreBoard.classList.remove('hidden');
-          const minRequired = Math.ceil(station.questions.length * 0.7);
+          const minRequired = Math.ceil(station.questions.length * station.passingScore / 100);
           if (passed) {
             scoreBoard.className = 'p-4 rounded-xl border border-emerald-400 bg-emerald-950/80 space-y-3 text-center shadow-xl';
             scoreBoard.innerHTML = `
               <div class="text-3xl">⭐</div>
               <h4 class="text-base font-bold font-serif text-emerald-200">ASSESSMENT PASSED: ${correctCount}/${station.questions.length} (${percent}%)</h4>
               <p class="text-xs text-slate-200 leading-relaxed">
-                Congratulations! You met the 70% passing threshold and demonstrated executive mastery in personal branding fundamentals. You are officially qualified for the <strong>Identity Star Badge</strong>.
+                Congratulations! You met the ${station.passingScore}% passing threshold and demonstrated executive mastery in personal branding fundamentals. You are officially qualified for the <strong>Identity Star Badge</strong>.
               </p>
               <button id="btnClaimQuizPass" class="activity-btn-primary mx-auto">
                 <span>Claim Quiz Pass & Badge Qualification</span>
@@ -2708,7 +2627,7 @@ export function initStationModalInteractions(stationId, appInstance) {
               <div class="text-3xl">⚠️</div>
               <h4 class="text-base font-bold font-serif text-rose-200">ASSESSMENT NOT PASSED: ${correctCount}/${station.questions.length} (${percent}%)</h4>
               <p class="text-xs text-slate-200 leading-relaxed">
-                The minimum passing threshold is <strong>70% (${minRequired} out of ${station.questions.length})</strong>. Review the pedagogical explanations above to reinforce your understanding, then retake the assessment to earn your badge.
+                The minimum passing threshold is <strong>${station.passingScore}% (${minRequired} out of ${station.questions.length})</strong>. Review the pedagogical explanations above to reinforce your understanding, then retake the assessment to earn your badge.
               </p>
               <button id="btnRetakeAssessment" class="px-5 py-2.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow-lg transition">
                 🔄 Retake Assessment
@@ -2775,21 +2694,19 @@ export function initStationModalInteractions(stationId, appInstance) {
     const viewVideo = document.getElementById('viewDigitalVideo');
     const btnProceed = document.getElementById('btnProceedToVideo');
     const player = document.getElementById('carnivalDigitalVideoPlayer');
-    const urlInput = document.getElementById('inputDigitalVideoUrl');
-    const saveBtn = document.getElementById('btnSaveDigitalVideoUrl');
-    const toast = document.getElementById('digitalVideoSavedToast');
     const watchBtn = document.getElementById('btnMarkDigitalVideoWatched');
     const statusText = document.getElementById('digitalWatchStatusText');
-
-    let savedUrls = {};
-    try {
-      savedUrls = JSON.parse(localStorage.getItem('carnival_video_sources') || '{}');
-    } catch (e) {}
 
     let watchedVideos = [];
     try {
       watchedVideos = JSON.parse(localStorage.getItem('carnival_watched_videos') || '[]');
     } catch (e) {}
+    const canVerify = bindVideoWatchGate(
+      player,
+      watchBtn,
+      statusText,
+      () => watchedVideos.includes(station.video.id)
+    );
 
     const showIntroTab = () => {
       tabIntro.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-400 text-black shadow';
@@ -2809,26 +2726,9 @@ export function initStationModalInteractions(stationId, appInstance) {
     if (tabVideo) tabVideo.onclick = showVideoTab;
     if (btnProceed) btnProceed.onclick = showVideoTab;
 
-    if (saveBtn) {
-      saveBtn.onclick = () => {
-        const newUrl = (urlInput.value || '').trim();
-        if (newUrl) {
-          savedUrls[station.video.id] = newUrl;
-          localStorage.setItem('carnival_video_sources', JSON.stringify(savedUrls));
-          if (player) {
-            player.src = newUrl;
-            player.load();
-          }
-          if (toast) {
-            toast.classList.remove('hidden');
-            setTimeout(() => toast.classList.add('hidden'), 3500);
-          }
-        }
-      };
-    }
-
     if (watchBtn) {
       watchBtn.onclick = () => {
+        if (!canVerify()) return;
         if (!watchedVideos.includes(station.video.id)) {
           watchedVideos.push(station.video.id);
           localStorage.setItem('carnival_watched_videos', JSON.stringify(watchedVideos));
@@ -3389,42 +3289,23 @@ export function initStationModalInteractions(stationId, appInstance) {
     if (!station) return;
 
     const player = document.getElementById('carnivalConnectionVideoPlayer');
-    const urlInput = document.getElementById('inputConnectionVideoUrl');
-    const saveBtn = document.getElementById('btnSaveConnectionVideoUrl');
-    const toast = document.getElementById('connectionVideoSavedToast');
     const watchBtn = document.getElementById('btnMarkConnectionVideoWatched');
     const statusText = document.getElementById('connectionWatchStatusText');
-
-    let savedUrls = {};
-    try {
-      savedUrls = JSON.parse(localStorage.getItem('carnival_video_sources') || '{}');
-    } catch (e) {}
 
     let watchedVideos = [];
     try {
       watchedVideos = JSON.parse(localStorage.getItem('carnival_watched_videos') || '[]');
     } catch (e) {}
-
-    if (saveBtn) {
-      saveBtn.onclick = () => {
-        const newUrl = (urlInput.value || '').trim();
-        if (newUrl) {
-          savedUrls[station.video.id] = newUrl;
-          localStorage.setItem('carnival_video_sources', JSON.stringify(savedUrls));
-          if (player) {
-            player.src = newUrl;
-            player.load();
-          }
-          if (toast) {
-            toast.classList.remove('hidden');
-            setTimeout(() => toast.classList.add('hidden'), 3500);
-          }
-        }
-      };
-    }
+    const canVerify = bindVideoWatchGate(
+      player,
+      watchBtn,
+      statusText,
+      () => watchedVideos.includes(station.video.id)
+    );
 
     if (watchBtn) {
       watchBtn.onclick = () => {
+        if (!canVerify()) return;
         if (!watchedVideos.includes(station.video.id)) {
           watchedVideos.push(station.video.id);
           localStorage.setItem('carnival_watched_videos', JSON.stringify(watchedVideos));
@@ -3796,21 +3677,19 @@ export function initStationModalInteractions(stationId, appInstance) {
     const viewVideo = document.getElementById('viewSpotlightVideo');
     const btnProceed = document.getElementById('btnProceedToPitchVideo');
     const player = document.getElementById('carnivalSpotlightVideoPlayer');
-    const urlInput = document.getElementById('inputSpotlightVideoUrl');
-    const saveBtn = document.getElementById('btnSaveSpotlightVideoUrl');
-    const toast = document.getElementById('spotlightVideoSavedToast');
     const watchBtn = document.getElementById('btnMarkSpotlightVideoWatched');
     const statusText = document.getElementById('spotlightWatchStatusText');
-
-    let savedUrls = {};
-    try {
-      savedUrls = JSON.parse(localStorage.getItem('carnival_video_sources') || '{}');
-    } catch (e) {}
 
     let watchedVideos = [];
     try {
       watchedVideos = JSON.parse(localStorage.getItem('carnival_watched_videos') || '[]');
     } catch (e) {}
+    const canVerify = bindVideoWatchGate(
+      player,
+      watchBtn,
+      statusText,
+      () => watchedVideos.includes(station.video.id)
+    );
 
     const showIntroTab = () => {
       if (tabIntro && tabVideo && viewIntro && viewVideo) {
@@ -3907,26 +3786,9 @@ export function initStationModalInteractions(stationId, appInstance) {
       };
     });
 
-    if (saveBtn) {
-      saveBtn.onclick = () => {
-        const newUrl = (urlInput.value || '').trim();
-        if (newUrl) {
-          savedUrls[station.video.id] = newUrl;
-          localStorage.setItem('carnival_video_sources', JSON.stringify(savedUrls));
-          if (player) {
-            player.src = newUrl;
-            player.load();
-          }
-          if (toast) {
-            toast.classList.remove('hidden');
-            setTimeout(() => toast.classList.add('hidden'), 3500);
-          }
-        }
-      };
-    }
-
     if (watchBtn) {
       watchBtn.onclick = () => {
+        if (!canVerify()) return;
         if (!watchedVideos.includes(station.video.id)) {
           watchedVideos.push(station.video.id);
           localStorage.setItem('carnival_watched_videos', JSON.stringify(watchedVideos));
