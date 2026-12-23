@@ -372,6 +372,27 @@ class App {
     if (window.soundEngine) window.soundEngine.playClick();
   }
 
+  renderLobbyAvatar(player = window.gameState.state.player) {
+    const avatarId = ['creator', 'leader', 'explorer', 'strategist'].includes(player.avatarId)
+      ? player.avatarId
+      : 'creator';
+    const details = {
+      creator: { name: 'THE CREATOR', title: 'Creative • Innovative • Imaginative' },
+      leader: { name: 'THE LEADER', title: 'Confident • Decisive • Influential' },
+      explorer: { name: 'THE EXPLORER', title: 'Adventurous • Curious • Bold' },
+      strategist: { name: 'THE STRATEGIST', title: 'Smart • Analytical • Logical' }
+    }[avatarId];
+
+    const display = document.getElementById('lobby-player-avatar');
+    if (display) display.dataset.avatar = avatarId;
+    const name = document.getElementById('lobby-player-avatar-name');
+    const title = document.getElementById('lobby-player-avatar-title');
+    const tag = document.getElementById('lobby-avatar-name-tag');
+    if (name) name.textContent = details.name;
+    if (title) title.textContent = player.avatarTitle || details.title;
+    if (tag) tag.textContent = details.name;
+  }
+
   confirmVoxelAvatar() {
     const player = window.gameState.state.player;
     if (!player.avatarId) {
@@ -388,11 +409,8 @@ class App {
       window.soundEngine.playSuccess();
     }
 
-    // Update Lobby Top Avatar Tag
-    const tag = document.getElementById('lobby-avatar-name-tag');
-    if (tag) {
-      tag.textContent = player.avatarName.toUpperCase();
-    }
+    // Update every lobby avatar element from the saved learner selection.
+    this.renderLobbyAvatar(player);
 
     // 1. Open Building Lobby Concourse first
     this.openModal('building-lobby-screen');
