@@ -1843,3 +1843,78 @@
   z-index: 25;
   white-space: nowrap;
 }
+
+/* Dynamic learner avatar: masks the old baked-in Professor Vance artwork and
+   displays the avatar selected on the previous screen. */
+.lobby-player-avatar {
+  position: absolute;
+  z-index: 12;
+  top: 25.5%;
+  left: 64.1%;
+  width: 18.8%;
+  height: 52%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+  border: 2px solid rgba(207, 166, 91, .9);
+  border-radius: 12px 12px 5px 5px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(150, 105, 55, .48), transparent 62%),
+    linear-gradient(145deg, #4a301e, #24170f 72%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .58), inset 0 0 0 4px rgba(26, 15, 8, .7);
+}
+.lobby-player-avatar::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(236, 198, 127, .48);
+  border-radius: 8px 8px 3px 3px;
+  pointer-events: none;
+}
+.lobby-player-avatar-sprite {
+  position: relative;
+  z-index: 1;
+  width: 72%;
+  height: 76%;
+  flex: 1 1 auto;
+  margin-top: 3%;
+  background-image: url("../assets/avatar_selection_screen.jpg.png");
+  background-repeat: no-repeat;
+  background-size: 800% auto;
+  background-position: 9.7% 47%;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 5px 5px rgba(0,0,0,.5));
+}
+.lobby-player-avatar[data-avatar="leader"] .lobby-player-avatar-sprite { background-position: 37.1% 47%; }
+.lobby-player-avatar[data-avatar="explorer"] .lobby-player-avatar-sprite { background-position: 63.6% 47%; }
+.lobby-player-avatar[data-avatar="strategist"] .lobby-player-avatar-sprite { background-position: 90.9% 47%; }
+.lobby-player-avatar-caption {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: grid;
+  gap: 3px;
+  padding: 7px 5px 9px;
+  border-top: 1px solid rgba(226, 184, 105, .6);
+  color: #f5e4bd;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(34, 21, 12, .9), rgba(14, 9, 6, .98));
+}
+.lobby-player-avatar-caption strong {
+  font-family: var(--font-serif, 'Cinzel', serif);
+  font-size: clamp(8px, 1vw, 14px);
+  letter-spacing: .04em;
+}
+.lobby-player-avatar-caption span {
+  color: #d9bd87;
+  font-size: clamp(6px, .62vw, 9px);
+  line-height: 1.2;
+}
+@media (max-width: 700px) {
+  .lobby-player-avatar { top: 22%; left: 62%; width: 23%; height: 54%; }
+  .lobby-player-avatar-caption strong { font-size: 8px; }
+  .lobby-player-avatar-caption span { font-size: 6px; }
+}
