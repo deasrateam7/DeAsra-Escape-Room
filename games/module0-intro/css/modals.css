@@ -1844,21 +1844,22 @@
   white-space: nowrap;
 }
 
-/* Dynamic learner avatar: masks the old baked-in Professor Vance artwork and
-   displays the avatar selected on the previous screen. */
+/* Dynamic learner avatar replaces the baked-in guide artwork in the lobby.
+   Keep this layer tall enough to cover the full original figure and name plaque. */
 .lobby-player-avatar {
   position: absolute;
   z-index: 12;
-  top: 25.5%;
-  left: 64.1%;
-  width: 18.8%;
-  height: 52%;
+  top: 23.5%;
+  left: 63.5%;
+  width: 20.5%;
+  height: 70%;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   flex-direction: column;
   gap: 0;
   overflow: hidden;
+  pointer-events: none;
   border: 2px solid rgba(207, 166, 91, .9);
   border-radius: 12px 12px 5px 5px;
   background:
@@ -1883,14 +1884,15 @@
   margin-top: 3%;
   background-image: url("../assets/avatar_selection_screen.jpg.png");
   background-repeat: no-repeat;
-  background-size: 800% auto;
-  background-position: 9.7% 47%;
+  /* The artwork has four equal-width character cards, not an eight-frame sprite sheet. */
+  background-size: 400% auto;
+  background-position: 6.7% 30%;
   image-rendering: pixelated;
   filter: drop-shadow(0 5px 5px rgba(0,0,0,.5));
 }
-.lobby-player-avatar[data-avatar="leader"] .lobby-player-avatar-sprite { background-position: 37.1% 47%; }
-.lobby-player-avatar[data-avatar="explorer"] .lobby-player-avatar-sprite { background-position: 63.6% 47%; }
-.lobby-player-avatar[data-avatar="strategist"] .lobby-player-avatar-sprite { background-position: 90.9% 47%; }
+.lobby-player-avatar[data-avatar="leader"] .lobby-player-avatar-sprite { background-position: 37.3% 30%; }
+.lobby-player-avatar[data-avatar="explorer"] .lobby-player-avatar-sprite { background-position: 69.3% 30%; }
+.lobby-player-avatar[data-avatar="strategist"] .lobby-player-avatar-sprite { background-position: 100% 30%; }
 .lobby-player-avatar-caption {
   position: relative;
   z-index: 2;
@@ -1914,7 +1916,7 @@
   line-height: 1.2;
 }
 @media (max-width: 700px) {
-  .lobby-player-avatar { top: 22%; left: 62%; width: 23%; height: 54%; }
+  .lobby-player-avatar { top: 22%; left: 62%; width: 23%; height: 70%; }
   .lobby-player-avatar-caption strong { font-size: 8px; }
   .lobby-player-avatar-caption span { font-size: 6px; }
 }
