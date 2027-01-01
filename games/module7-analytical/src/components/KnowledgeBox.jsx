@@ -106,7 +106,7 @@ export default function KnowledgeBox({
   useEffect(() => {
     const container = videoRef.current;
     if (!container || !window.Vimeo || !module.video) return undefined;
-    const match = module.video.match(/vimeo\\.com\\/(\\d+)/);
+    const match = module.video.match(/vimeo\.com\/(\d+)/);
     const videoId = match ? match[1] : '76979871';
     const iframe = document.createElement('iframe');
     iframe.src = 'https://player.vimeo.com/video/' + videoId + '?title=0&byline=0&portrait=0&dnt=1';
