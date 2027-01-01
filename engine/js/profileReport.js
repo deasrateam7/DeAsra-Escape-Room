@@ -6,15 +6,48 @@
 class ProfileReportManager {
   constructor() {}
 
+  // Build a progress signature for the currently active task. When the player
+  // completes an activity, the signature changes and hint progression restarts
+  // at the first hint for the newly active task.
+  getHintObjectiveKey(state) {
+    const wall = window.vintageRoomEngine?.currentWall || window.module7State?.state?.currentWall || 1;
+    const snapshot = {
+      roomId: state.currentRoomId || 1,
+      wall,
+      room: state.rooms?.[state.currentRoomId || 1] || state.rooms?.[1] || null,
+      wallProgress: state.walls?.[wall] || null,
+      portals: state.portals || null,
+      completedStations: state.completedStations || null,
+      module5: window.module5State?.state || window.module5Wall1?.getState?.() || null,
+      module7: window.module7State?.state || null,
+      relationship: window.relationshipJourney?.state || null
+    };
+    return JSON.stringify(snapshot);
+  }
+
+  getObjectiveHintCount(state, key) {
+    if (!state.hintProgressByObjective || typeof state.hintProgressByObjective !== 'object') {
+      state.hintProgressByObjective = {};
+    }
+    return Number(state.hintProgressByObjective[key]) || 0;
+  }
+
   // ==========================================
   // PROGRESSIVE 3-TIER HINT SYSTEM
   // ==========================================
   getHint() {
     const state = window.gameState.state;
+    const objectiveKey = this.getHintObjectiveKey(state);
+    const objectiveHintCount = this.getObjectiveHintCount(state, objectiveKey);
+
     if (typeof window.profileReportModuleHint === 'function') {
+      const previousTotal = Number(state.hintsUsed) || 0;
+      state.hintsUsed = objectiveHintCount;
       const moduleHint = window.profileReportModuleHint(state);
+      state.hintsUsed = previousTotal;
       if (moduleHint) {
-        state.hintsUsed++;
+        state.hintProgressByObjective[objectiveKey] = objectiveHintCount + 1;
+        state.hintsUsed = previousTotal + 1;
         window.gameState.save();
         const hintModalText = document.getElementById('hint-content-text');
         const hintLevelBadge = document.getElementById('hint-level-tag');
@@ -25,7 +58,7 @@ class ProfileReportManager {
       }
     }
     const room1 = state.rooms[1];
-    let hintLevel = (state.hintsUsed % 3) + 1;
+    let hintLevel = (objectiveHintCount % 3) + 1;
     let hintText = '';
 
     if (!room1.scratchCompleted) {
@@ -54,7 +87,8 @@ class ProfileReportManager {
       hintText = 'Open the Building Map and explore any of the 4 unlocked specialized rooms!';
     }
 
-    state.hintsUsed++;
+    state.hintProgressByObjective[objectiveKey] = objectiveHintCount + 1;
+    state.hintsUsed = (Number(state.hintsUsed) || 0) + 1;
     window.gameState.save();
 
     const hintModalText = document.getElementById('hint-content-text');
