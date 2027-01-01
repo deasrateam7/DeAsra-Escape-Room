@@ -55,7 +55,7 @@ class ProfileReportManager {
     if (isM5) {
       const wall = window.vintageRoomEngine?.currentWall || window.module5Engine?.currentWall || 1;
       const wallHints = window.MODULE5_DATA?.hints?.[wall] || [];
-      const hintIdx = state.hintsUsed % (wallHints.length || 1);
+      const hintIdx = hintIndex % (wallHints.length || 1);
       const hintText = wallHints[hintIdx] || `Investigate Wall ${wall} for NOVALINK evidence.`;
 
       state.hintsUsed++;
