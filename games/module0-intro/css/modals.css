@@ -1844,9 +1844,13 @@
   white-space: nowrap;
 }
 
-/* Keep the original lobby artwork visible, including Professor Vance.
-   The selected avatar is used for game state only and is not displayed in the lobby. */
-.lobby-player-avatar,
-.lobby-top-avatar-tag {
+/* Keep the original lobby artwork and Professor Vance visible.
+   Hide the extra avatar sprite overlay, but show the dynamic top-right
+   avatar label so it always reflects the learner's selected archetype. */
+.lobby-player-avatar {
   display: none !important;
+}
+
+.lobby-top-avatar-tag {
+  display: block !important;
 }
