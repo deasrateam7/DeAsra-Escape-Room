@@ -216,9 +216,9 @@ button {
 
 .door-hotspot {
   position: absolute;
-  top: 12%;
+  top: 18%;
   bottom: 5%;
-  width: 29%;
+  width: 19%;
   padding: 0;
   border: 2px solid transparent;
   border-radius: 16px;
@@ -227,14 +227,15 @@ button {
   cursor: pointer;
 }
 
-.door-hotspot.door-1 { left: 3.5%; }
-.door-hotspot.door-2 { left: 35.5%; }
+/* Match each clickable region to the actual three door panels in the artwork. */
+.door-hotspot.door-1 { left: 13.5%; }
+.door-hotspot.door-2 { left: 40.5%; }
 .door-hotspot.door-3 { left: 67.5%; }
 
 .door-status {
   position: absolute;
   right: 4px;
-  bottom: 16%;
+  bottom: 8%;
   left: 4px;
   display: flex;
   min-height: 20px;
@@ -278,25 +279,27 @@ button {
 }
 
 .door-layer.layout-four .door-hotspot {
-  top: 14%;
-  bottom: 4%;
+  top: 16%;
+  bottom: 5%;
   width: 21%;
 }
 
 .door-layer.layout-four .door-status {
-  bottom: 3%;
+  bottom: 8%;
 }
 
-.door-layer.layout-four .door-1 { left: 3.5%; }
-.door-layer.layout-four .door-2 { left: 28.5%; }
-.door-layer.layout-four .door-3 { left: 53.5%; }
-.door-layer.layout-four .door-4 { left: 78.5%; }
+/* Four-door artwork has four evenly spaced, wider door panels. */
+.door-layer.layout-four .door-1 { left: 3%; }
+.door-layer.layout-four .door-2 { left: 27%; }
+.door-layer.layout-four .door-3 { left: 51%; }
+.door-layer.layout-four .door-4 { left: 75%; }
 
 .door-hotspot:hover:not(:disabled),
 .door-hotspot:focus-visible {
   border-color: rgba(255, 220, 147, .8);
   outline: none;
-  background: rgba(255, 214, 125, .08);
+  background: rgba(255, 214, 125, .13);
+  box-shadow: inset 0 0 0 2px rgba(255, 220, 147, .16), 0 0 18px rgba(255, 196, 91, .12);
 }
 
 .door-hotspot:disabled {
