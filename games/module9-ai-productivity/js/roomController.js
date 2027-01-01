@@ -39,11 +39,12 @@ class RoomController {
     const html5Vid = document.getElementById('kb-html5-video');
     const fallbackStage = document.getElementById('kb-video-stage');
 
-    if (cfg.directMp4Url) {
+    if (cfg.vimeoUrl) {
       driveWrap.style.display = 'block';
       driveFrame.style.display = 'none';
       html5Vid.style.display = 'block';
-      html5Vid.src = cfg.directMp4Url;
+      html5Vid.src = 'https://player.vimeo.com/video/' + (cfg.vimeoUrl.match(/(?:vimeo\.com\/)(\d+)/) || [,'76979871'])[1] + '?title=0&byline=0&portrait=0&api=1';
+      this.vimeoPlayer = window.Vimeo ? new window.Vimeo.Player(html5Vid) : null;
       fallbackStage.style.display = 'none';
     } else if (cfg.driveFileId) {
       driveWrap.style.display = 'block';
@@ -76,9 +77,8 @@ class RoomController {
     const html5Vid = document.getElementById('kb-html5-video');
     const vidData = window.MODULE9_CONTENT.videos[this.activeWallId];
 
-    if (cfg.directMp4Url && html5Vid) {
-      html5Vid.play();
-      html5Vid.onended = () => this.completeVideo();
+    if (cfg.vimeoUrl && this.vimeoPlayer) {
+      this.vimeoPlayer.play().catch((error) => console.warn('Vimeo playback could not start:', error));
     }
 
     if (this.elapsed >= vidData.durationSec) {
@@ -96,7 +96,7 @@ class RoomController {
         vidData.slides.length - 1,
         Math.floor((this.elapsed / vidData.durationSec) * vidData.slides.length)
       );
-      if (!cfg.directMp4Url && !cfg.driveFileId) {
+      if (!cfg.vimeoUrl && !cfg.driveFileId) {
         this.renderSlide(slideIdx);
       }
       this.updateTimerUI();
@@ -109,7 +109,8 @@ class RoomController {
 
   pauseVideo() {
     const html5Vid = document.getElementById('kb-html5-video');
-    if (html5Vid && !html5Vid.paused) html5Vid.pause();
+    if (this.vimeoPlayer) this.vimeoPlayer.pause().catch(() => {});
+    else if (html5Vid && !html5Vid.paused) html5Vid.pause();
     this.isPlaying = false;
     this.clearTimer();
     document.getElementById('kb-player-status-badge').textContent = '⏸ PAUSED';
@@ -117,9 +118,8 @@ class RoomController {
 
   replayVideo() {
     const html5Vid = document.getElementById('kb-html5-video');
-    if (html5Vid && html5Vid.src) {
-      html5Vid.currentTime = 0;
-    }
+    if (this.vimeoPlayer) this.vimeoPlayer.setCurrentTime(0).then(() => this.vimeoPlayer.play()).catch(() => {});
+    else if (html5Vid && html5Vid.src) { html5Vid.currentTime = 0; }
     this.elapsed = 0;
     this.updateTimerUI();
     this.playVideo();
@@ -183,6 +183,7 @@ class RoomController {
     this.pauseVideo();
     const driveFrame = document.getElementById('kb-drive-iframe');
     if (driveFrame) driveFrame.src = '';
+    if (this.vimeoPlayer) { this.vimeoPlayer.destroy().catch(() => {}); this.vimeoPlayer = null; }
     window.app.closeModal('kb-modal');
   }
 }
