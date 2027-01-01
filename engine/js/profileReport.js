@@ -18,7 +18,14 @@ class ProfileReportManager {
       wallProgress: state.walls?.[wall] || null,
       portals: state.portals || null,
       completedStations: state.completedStations || null,
-      module5: window.module5State?.state || window.module5Wall1?.getState?.() || null,
+      module5: [
+        window.module5State?.state || null,
+        window.module5Wall1?.getState?.() || null,
+        window.module5Wall2?.getState?.() || null,
+        window.module5Wall3?.getState?.() || null,
+        window.module5Wall4?.getState?.() || null,
+        window.module5Engine?.state || null
+      ],
       module7: window.module7State?.state || null,
       relationship: window.relationshipJourney?.state || null
     };
