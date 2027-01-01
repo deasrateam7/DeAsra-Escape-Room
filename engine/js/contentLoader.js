@@ -515,11 +515,16 @@
               channel: 'widget'
             }), 'https://www.youtube.com');
           } else {
-            iframe.contentWindow.postMessage(JSON.stringify({
-              method: 'addEventListener',
-              value: 'error',
-              player_id: frameId
-            }), 'https://player.vimeo.com');
+            // Vimeo must explicitly report that its player is ready. Listening
+            // only for errors leaves videoLoaded false and triggers a false
+            // timeout even when the video has loaded successfully.
+            ['loaded', 'error'].forEach(function (eventName) {
+              iframe.contentWindow.postMessage(JSON.stringify({
+                method: 'addEventListener',
+                value: eventName,
+                player_id: frameId
+              }), 'https://player.vimeo.com');
+            });
           }
         } catch (error) {}
       };
