@@ -279,20 +279,22 @@ button {
 }
 
 .door-layer.layout-four .door-hotspot {
-  top: 16%;
-  bottom: 5%;
-  width: 21%;
+  top: 17%;
+  bottom: 2.5%;
+  width: 19%;
+  border-radius: 20px;
 }
 
 .door-layer.layout-four .door-status {
-  bottom: 8%;
+  bottom: 7%;
 }
 
 /* Four-door artwork has four evenly spaced, wider door panels. */
-.door-layer.layout-four .door-1 { left: 3%; }
-.door-layer.layout-four .door-2 { left: 27%; }
-.door-layer.layout-four .door-3 { left: 51%; }
-.door-layer.layout-four .door-4 { left: 75%; }
+/* Each hotspot follows the four wooden door leaves, not the wall panels. */
+.door-layer.layout-four .door-1 { left: 5%; }
+.door-layer.layout-four .door-2 { left: 29%; }
+.door-layer.layout-four .door-3 { left: 53%; }
+.door-layer.layout-four .door-4 { left: 77%; }
 
 .door-hotspot:hover:not(:disabled),
 .door-hotspot:focus-visible {
