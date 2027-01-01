@@ -28,7 +28,6 @@
   style.id = 'discoverability-marker-styles';
   style.textContent = `
     .discoverable-action {
-      position: relative !important;
       isolation: isolate;
     }
     .discoverable-action::before {
@@ -90,6 +89,7 @@
     if (!el || el.matches(EXCLUDED) || el.closest(EXCLUDED)) return;
     if (el.getAttribute('aria-disabled') === 'true' || el.disabled) return;
     if (el.dataset.discoverabilityDot === 'off') return;
+    if (window.getComputedStyle(el).position === 'static') el.style.position = 'relative';
     el.classList.add('discoverable-action');
   }
 
