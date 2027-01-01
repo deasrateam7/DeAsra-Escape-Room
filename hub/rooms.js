@@ -12,7 +12,7 @@
       entry: 'games/module0-intro/index.html',
       signal: 'escape',
       required: true,
-      mapZone: 'room1'
+      mapZone: 'introduction'
     },
     {
       id: 'discipline',
@@ -66,7 +66,7 @@
       entry: 'games/module3-vault/index.html',
       signal: 'escape',
       required: true,
-      mapZone: 'finance'
+      mapZone: 'cashflow'
     },
     {
       id: 'gig-working',
@@ -102,7 +102,7 @@
       entry: 'games/module7-analytical/index.html',
       signal: 'analytical',
       required: true,
-      mapZone: 'ideas'
+      mapZone: 'analytical'
     }
   ];
 
