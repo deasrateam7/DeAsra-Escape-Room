@@ -3,11 +3,19 @@
  * Progressive 3-Tier Hint Engine, CEO Profile & Career Blueprint Certificate Report
  */
 
+function getObjectiveHintLevel(state, scope, progress) {
+  const key = JSON.stringify({ scope, progress });
+  state.hintProgressByObjective ||= {};
+  const count = Number(state.hintProgressByObjective[key]) || 0;
+  state.hintProgressByObjective[key] = count + 1;
+  return (count % 3) + 1;
+}
+
 class ProfileReportManager {
   getHint() {
     const state = window.gameState.state;
     const p = state.portals;
-    const hintLevel = (state.hintsUsed % 3) + 1;
+    const hintLevel = getObjectiveHintLevel(state, 'module10', { portals: p });
     let hintText = '';
 
     if (!p[1].cardsCompleted) {
