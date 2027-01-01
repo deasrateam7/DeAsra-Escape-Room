@@ -334,8 +334,8 @@ button {
 .map-frame {
   position: relative;
   flex: 0 1 auto;
-  width: min(74vw, calc(92vh * 1.25));
-  aspect-ratio: 1024 / 819;
+  width: min(74vw, calc(92vh * 1.5));
+  aspect-ratio: 3 / 2;
   max-height: 92vh;
   overflow: hidden;
   border: 1px solid rgba(231, 189, 113, .58);
@@ -349,7 +349,7 @@ button {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: fill;
   background: #3b2b1d;
 }
 
@@ -379,11 +379,18 @@ button {
   outline: 2px solid #ffe4a8;
 }
 
-.zone-introduction { left: 29.5%; top: 59.5%; width: 41%; height: 18.5%; }
-.zone-mindset { left: 10.4%; top: 34%; width: 19%; height: 26%; }
-.zone-branding { left: 50.2%; top: 8%; width: 20%; height: 26%; }
-.zone-vault { left: 29.5%; top: 8%; width: 20.5%; height: 26%; }
-.zone-startup { left: 70.3%; top: 34%; width: 19%; height: 26%; }
+/* Hotspots follow the 1536 × 1024 parchment map artwork. */
+.zone-introduction { left: 28.8%; top: 74.0%; width: 44.7%; height: 8.7%; }
+.zone-discipline { left: 6.3%; top: 23.5%; width: 19.7%; height: 17.0%; }
+.zone-relationship { left: 6.3%; top: 40.7%; width: 19.7%; height: 16.8%; }
+.zone-money { left: 6.3%; top: 57.7%; width: 19.7%; height: 16.5%; }
+.zone-mindset { left: 17.8%; top: 4.1%; width: 14.0%; height: 19.0%; }
+.zone-vault { left: 31.8%; top: 4.1%; width: 17.7%; height: 19.0%; }
+.zone-branding { left: 49.5%; top: 4.1%; width: 16.0%; height: 19.0%; }
+.zone-startup { left: 65.5%; top: 4.1%; width: 18.5%; height: 19.0%; }
+.zone-analytical { left: 77.0%; top: 23.5%; width: 16.0%; height: 17.0%; }
+.zone-ai { left: 77.0%; top: 40.7%; width: 16.0%; height: 16.8%; }
+.zone-gig { left: 77.0%; top: 57.7%; width: 16.0%; height: 16.5%; }
 
 .map-directory {
   flex: 0 0 min(300px, 24vw);
