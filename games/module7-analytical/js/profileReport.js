@@ -3,6 +3,21 @@
  * Profile, 3-Tier Progressive Hint Engine, Analytics & Certificate Generator
  */
 
+function getNextHintIndex(state, scope) {
+  const progress = {
+    scope,
+    room: state.rooms?.[state.currentRoomId || 1] || state.rooms?.[1] || null,
+    module7: window.module7State?.state || null,
+    module5: window.module5State?.state || null,
+    wall: window.module7State?.state?.currentWall || window.vintageRoomEngine?.currentWall || 1
+  };
+  const key = JSON.stringify(progress);
+  state.hintProgressByObjective ||= {};
+  const count = Number(state.hintProgressByObjective[key]) || 0;
+  state.hintProgressByObjective[key] = count + 1;
+  return count;
+}
+
 class ProfileReportManager {
   constructor() {}
 
@@ -11,6 +26,7 @@ class ProfileReportManager {
   // ==========================================
   getHint() {
     const state = window.gameState.state;
+    const hintIndex = getNextHintIndex(state, state.currentRoomId || 1);
 
     // Module 7 hints
     const isM7 = state.currentRoomId === 7;
@@ -19,7 +35,7 @@ class ProfileReportManager {
       const wall = window.module7State?.state?.currentWall || 1;
       const hintKey = `${room}_${wall}`;
       const wallHints = window.MODULE7_DATA?.hints?.[hintKey] || [];
-      const hintIdx = state.hintsUsed % (wallHints.length || 1);
+      const hintIdx = hintIndex % (wallHints.length || 1);
       const hintText = wallHints[hintIdx] || `Investigate this wall for detective clues.`;
 
       state.hintsUsed++;
@@ -55,7 +71,7 @@ class ProfileReportManager {
     }
 
     const room1 = state.rooms[1];
-    let hintLevel = (state.hintsUsed % 3) + 1;
+    let hintLevel = (hintIndex % 3) + 1;
     let hintText = '';
 
     if (!room1.scratchCompleted) {
