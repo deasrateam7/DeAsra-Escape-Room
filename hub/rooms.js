@@ -87,6 +87,15 @@
       mapZone: 'ai-productivity'
     },
     {
+      id: 'startup',
+      name: 'Business Idea Generation',
+      module: 6,
+      entry: 'games/module6-startup/index.html',
+      signal: 'startup',
+      required: true,
+      mapZone: 'startup'
+    },
+    {
       id: 'problem-solving',
       name: 'The Blackwood Investigation',
       module: 7,
@@ -129,7 +138,7 @@
         { roomId: 'mindset', label: 'Mindset Room' },
         { roomId: 'cashflow', label: 'Financial Vault Room' },
         { roomId: 'branding', label: 'Personal Branding Room' },
-        { roomId: 'problem-solving', label: 'Problem Solving and Business Generation' }
+        { roomId: 'startup', label: 'Problem Solving and Business Idea Generation' }
       ]
     }
   ];
@@ -143,7 +152,8 @@
     'gig-working': { action: 'room', roomId: 'gig-working' },
     'ai-productivity': { action: 'room', roomId: 'ai-productivity' },
     relationship: { action: 'room', roomId: 'relationship' },
-    'problem-solving': { action: 'room', roomId: 'problem-solving' }
+    'problem-solving': { action: 'room', roomId: 'problem-solving' },
+    startup: { action: 'room', roomId: 'startup' }
   };
 
   function roomById(id) {
