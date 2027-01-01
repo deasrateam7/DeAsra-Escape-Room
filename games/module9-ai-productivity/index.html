@@ -272,7 +272,7 @@
         <!-- Google Drive Video Container (shown if driveFileId or videoUrl is configured) -->
         <div id="kb-drive-wrapper" class="ai-video-stage" style="display: none; padding: 0;">
           <iframe id="kb-drive-iframe" style="width:100%; height:315px; border:none; border-radius:10px;" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-          <video id="kb-html5-video" style="width:100%; max-height:315px; border-radius:10px; display:none;" playsinline></video>
+          <iframe id="kb-html5-video" title="Vimeo lesson video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="width:100%; height:315px; border:0; border-radius:10px; display:none;" src="about:blank"></iframe>
         </div>
 
         <!-- Interactive Fallback Video Player (when Google Drive ID is not yet configured) -->
@@ -604,6 +604,7 @@
   <script src="js/learningData.js"></script>
   <script src="js/vintageRoomEngine.js"></script>
   <script src="js/puzzles.js"></script>
+  <script src="https://player.vimeo.com/api/player.js"></script>
   <script src="js/roomController.js"></script>
   <script src="js/profileReport.js"></script>
   <script src="js/app.js"></script>
