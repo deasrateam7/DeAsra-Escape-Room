@@ -319,9 +319,9 @@ window.MODULE9_CONTENT_READY = fetch('./content.json')
     window.MODULE9_CONTENT = content;
     for (var wallId = 1; wallId <= 4; wallId++) {
       var video = content.videos && content.videos[wallId];
-      window.MODULE9_VIDEO_CONFIG[wallId] = video && video.directMp4Url
-        ? { driveFileId: '', directMp4Url: video.directMp4Url }
-        : { driveFileId: '', directMp4Url: '' };
+      window.MODULE9_VIDEO_CONFIG[wallId] = video && video.vimeoUrl
+        ? { driveFileId: '', vimeoUrl: video.vimeoUrl }
+        : { driveFileId: '', vimeoUrl: '' };
     }
     return content;
   })
