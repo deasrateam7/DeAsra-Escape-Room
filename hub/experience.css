@@ -279,10 +279,11 @@ button {
 }
 
 .door-layer.layout-four .door-hotspot {
-  top: 17%;
-  bottom: 2.5%;
-  width: 19%;
-  border-radius: 20px;
+  /* Fit the complete wooden door leaves, including their arched tops. */
+  top: 15.5%;
+  bottom: 1.5%;
+  width: 21.5%;
+  border-radius: 28px 28px 12px 12px;
 }
 
 .door-layer.layout-four .door-status {
@@ -291,10 +292,10 @@ button {
 
 /* Four-door artwork has four evenly spaced, wider door panels. */
 /* Each hotspot follows the four wooden door leaves, not the wall panels. */
-.door-layer.layout-four .door-1 { left: 5%; }
-.door-layer.layout-four .door-2 { left: 29%; }
-.door-layer.layout-four .door-3 { left: 53%; }
-.door-layer.layout-four .door-4 { left: 77%; }
+ .door-layer.layout-four .door-1 { left: 3.75%; }
+.door-layer.layout-four .door-2 { left: 27.75%; }
+.door-layer.layout-four .door-3 { left: 52.75%; }
+.door-layer.layout-four .door-4 { left: 76.75%; }
 
 .door-hotspot:hover:not(:disabled),
 .door-hotspot:focus-visible {
