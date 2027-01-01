@@ -204,9 +204,7 @@
   "knowledgeBoxes": {
     "1": {
       "id": 1,
-      "videoUrl": "../shared-assets/lesson-video.mp4",
       "passingScore": 70,
-      "videoNotice": "This is CC0 demonstration footage because the archive did not include topic-specific video. Replace its videoUrl with the Gig Working lesson video when available.",
       "boxName": "Knowledge Box 10.1",
       "videoTitle": "Module 10.1 – The Mindset: From Job Security to CEO of You Inc.",
       "videoTopic": "MODULE 10.1 • THE MINDSET",
@@ -277,12 +275,11 @@
         "desc": "Unlocked after mastering Skill Security and Module 10.1."
       },
       "xpAward": 200,
-      "passingScore": 70
+      "vimeoUrl": "https://vimeo.com/76979871",
+      "videoProvider": "vimeo"
     },
     "2": {
       "id": 2,
-      "videoUrl": "../shared-assets/lesson-video.mp4",
-      "videoNotice": "This is CC0 demonstration footage because the archive did not include topic-specific video. Replace its videoUrl with the Gig Working lesson video when available.",
       "boxName": "Knowledge Box 10.2",
       "videoTitle": "Module 10.2 – Money & Resources: Mastering Irregular Income",
       "videoTopic": "MODULE 10.2 • MONEY & RESOURCES",
@@ -311,7 +308,9 @@
         "type": "portal_core",
         "desc": "Unlocked after completing Financial Stability and Module 10.2."
       },
-      "xpAward": 200
+      "xpAward": 200,
+      "vimeoUrl": "https://vimeo.com/76979871",
+      "videoProvider": "vimeo"
     }
   },
   "finalMCQs": [

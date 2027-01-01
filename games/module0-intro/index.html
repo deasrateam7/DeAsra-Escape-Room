@@ -325,7 +325,7 @@
         <!-- 16:9 Aspect Frame Container -->
         <div class="avatar-select-frame">
           <!-- Background Artwork -->
-          <img src="assets/avatar_selection_screen.jpg" alt="Choose Your Entrepreneurial Avatar" class="avatar-select-bg">
+          <img src="assets/avatar_selection_screen.jpg.png" alt="Choose Your Entrepreneurial Avatar" class="avatar-select-bg">
 
           <!-- 4 Interactive Clickable Avatar Selection Zones -->
           <div class="avatar-cards-overlay">
@@ -372,6 +372,15 @@
         <div class="lobby-frame-wrapper">
           <!-- Background Lobby Artwork -->
           <img src="assets/building_lobby_stage.jpg" alt="Building Lobby Entrance Concourse" class="lobby-bg-img">
+
+          <!-- Dynamic learner avatar display replaces the static guide artwork -->
+          <div id="lobby-player-avatar" class="lobby-player-avatar" data-avatar="creator" aria-live="polite">
+            <div class="lobby-player-avatar-sprite" aria-hidden="true"></div>
+            <div class="lobby-player-avatar-caption">
+              <strong id="lobby-player-avatar-name">THE CREATOR</strong>
+              <span id="lobby-player-avatar-title">Creative • Innovative • Imaginative</span>
+            </div>
+          </div>
 
           <!-- Dynamic Top Avatar Tag Badge -->
           <div class="lobby-top-avatar-tag">
@@ -777,7 +786,7 @@
         <!-- 16:9 Sharp Aspect-Locked Frame Container -->
         <div class="corridor-frame-wrapper">
           <!-- Crystal Clear Ultra-HD Background -->
-          <img src="assets/mastery_corridor_hub.jpg" alt="Mastery Chambers Corridor" class="corridor-bg-img">
+          <img src="../module0-intro/assets/door-wall-specialized-mastery.webp.jpeg" alt="Mastery Chambers Corridor" class="corridor-bg-img">
 
           <!-- Top Header Navigation inside Corridor -->
           <div class="corridor-top-bar">

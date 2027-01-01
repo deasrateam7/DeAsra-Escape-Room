@@ -336,7 +336,7 @@
         <div id="kb-video-view">
           <div class="kb-video-player-mock tm-video-stage" id="kb-video-stage">
             <div class="tm-video-slide-badge" id="kb-video-topic-badge">MODULE 10</div>
-            <video id="kb-lesson-video" controls playsinline preload="metadata" style="width:100%;max-height:300px;background:#000;border-radius:8px;"></video>
+            <iframe id="kb-lesson-video" title="Vimeo lesson video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="width:100%;height:300px;background:#000;border:0;border-radius:8px;" src="about:blank"></iframe>
           </div>
           <p id="kb-video-notice" style="font-size:11px;color:#cbd5e1;text-align:left;margin:6px 0 0;"></p>
           <div style="padding:12px 8px;text-align:left;">
@@ -1164,10 +1164,12 @@
   <script src="js/learningData.js"></script>
   <script src="js/vintageRoomEngine.js"></script>
   <script src="js/puzzles.js"></script>
+  <script src="https://player.vimeo.com/api/player.js"></script>
   <script src="js/roomController.js"></script>
   <script src="js/profileReport.js"></script>
   <script src="js/app.js"></script>
   <script src="../../engine/bridge.js"></script>
 
+  <script src="../../engine/discoverability.js"></script>
 </body>
 </html>

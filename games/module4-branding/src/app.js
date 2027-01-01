@@ -1129,7 +1129,18 @@ class CarnivalApp {
       }
     ];
 
-    const hint = wallHints[this.activeWallIndex] || wallHints[0];
+    const pavilion = PAVILIONS_DATA[this.activeWallIndex];
+    const nextStation = pavilion?.stations?.find(station => !this.completedStations.includes(station.id));
+    const hint = nextStation
+      ? {
+          title: `Wall ${this.activeWallIndex + 1}: Your Next Activity`,
+          icon: '💡',
+          tip: `Your next unfinished activity is “${nextStation.title}”. Find and open its matching interactive station on this wall. Once you complete it, this hint will automatically move to the next unfinished activity.`
+        }
+      : {
+          ...(wallHints[this.activeWallIndex] || wallHints[0]),
+          tip: `All activities on ${pavilion?.name || 'this wall'} are complete! Move to the next unlocked wall, or use the map to continue your journey.`
+        };
 
     modalContainer.className = '';
     modalContainer.innerHTML = `

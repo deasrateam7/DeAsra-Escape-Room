@@ -3,12 +3,20 @@
  * 3-Tier Hint Engine, Creator Profile & Certificate Generator
  */
 
+function getObjectiveHintLevel(state, scope, progress) {
+  const key = JSON.stringify({ scope, progress });
+  state.hintProgressByObjective ||= {};
+  const count = Number(state.hintProgressByObjective[key]) || 0;
+  state.hintProgressByObjective[key] = count + 1;
+  return (count % 3) + 1;
+}
+
 class ProfileReportManager {
   getHint() {
     const state = window.gameState.state;
     const cw = window.vintageRoomEngine ? window.vintageRoomEngine.currentWall : 1;
     const w = state.walls[cw];
-    const hintLevel = (state.hintsUsed % 3) + 1;
+    const hintLevel = getObjectiveHintLevel(state, 'module9', { wall: cw, wallProgress: w, finalLaunch: state.finalLaunch });
     let hintText = '';
 
     if (!w.videoWatched) {

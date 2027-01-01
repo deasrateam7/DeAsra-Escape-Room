@@ -216,9 +216,9 @@ button {
 
 .door-hotspot {
   position: absolute;
-  top: 12%;
+  top: 18%;
   bottom: 5%;
-  width: 29%;
+  width: 19%;
   padding: 0;
   border: 2px solid transparent;
   border-radius: 16px;
@@ -227,14 +227,15 @@ button {
   cursor: pointer;
 }
 
-.door-hotspot.door-1 { left: 3.5%; }
-.door-hotspot.door-2 { left: 35.5%; }
+/* Match each clickable region to the actual three door panels in the artwork. */
+.door-hotspot.door-1 { left: 13.5%; }
+.door-hotspot.door-2 { left: 40.5%; }
 .door-hotspot.door-3 { left: 67.5%; }
 
 .door-status {
   position: absolute;
   right: 4px;
-  bottom: 16%;
+  bottom: 8%;
   left: 4px;
   display: flex;
   min-height: 20px;
@@ -278,25 +279,30 @@ button {
 }
 
 .door-layer.layout-four .door-hotspot {
-  top: 14%;
-  bottom: 4%;
-  width: 21%;
+  /* Fit the complete wooden door leaves, including their arched tops. */
+  top: 15.5%;
+  bottom: 1.5%;
+  width: 21.5%;
+  border-radius: 28px 28px 12px 12px;
 }
 
 .door-layer.layout-four .door-status {
-  bottom: 3%;
+  bottom: 7%;
 }
 
-.door-layer.layout-four .door-1 { left: 3.5%; }
-.door-layer.layout-four .door-2 { left: 28.5%; }
-.door-layer.layout-four .door-3 { left: 53.5%; }
-.door-layer.layout-four .door-4 { left: 78.5%; }
+/* Four-door artwork has four evenly spaced, wider door panels. */
+/* Each hotspot follows the four wooden door leaves, not the wall panels. */
+ .door-layer.layout-four .door-1 { left: 3.75%; }
+.door-layer.layout-four .door-2 { left: 27.75%; }
+.door-layer.layout-four .door-3 { left: 52.75%; }
+.door-layer.layout-four .door-4 { left: 76.75%; }
 
 .door-hotspot:hover:not(:disabled),
 .door-hotspot:focus-visible {
   border-color: rgba(255, 220, 147, .8);
   outline: none;
-  background: rgba(255, 214, 125, .08);
+  background: rgba(255, 214, 125, .13);
+  box-shadow: inset 0 0 0 2px rgba(255, 220, 147, .16), 0 0 18px rgba(255, 196, 91, .12);
 }
 
 .door-hotspot:disabled {
@@ -328,8 +334,8 @@ button {
 .map-frame {
   position: relative;
   flex: 0 1 auto;
-  width: min(74vw, calc(92vh * 1.25));
-  aspect-ratio: 1024 / 819;
+  width: min(74vw, calc(92vh * 1.5));
+  aspect-ratio: 3 / 2;
   max-height: 92vh;
   overflow: hidden;
   border: 1px solid rgba(231, 189, 113, .58);
@@ -343,7 +349,7 @@ button {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: fill;
   background: #3b2b1d;
 }
 
@@ -365,19 +371,44 @@ button {
   color: transparent;
   background: transparent;
   cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+/* Clearly highlight each room as the pointer moves over the map. */
+.map-zone:hover,
+.map-zone:focus-visible,
+.map-zone:active {
+  border-color: rgba(255, 220, 145, .96);
+  background: rgba(255, 194, 76, .22);
+  box-shadow: inset 0 0 18px rgba(255, 204, 102, .28), 0 0 12px rgba(255, 190, 75, .5);
+  outline: none;
+}
+
+.map-zone:hover {
+  transform: scale(1.012);
 }
 
 .map-zone:focus-visible {
-  border-color: rgba(255, 242, 204, .8);
-  background: rgba(255, 242, 204, .08);
   outline: 2px solid #ffe4a8;
+  outline-offset: 2px;
 }
 
-.zone-introduction { left: 29.5%; top: 59.5%; width: 41%; height: 18.5%; }
-.zone-mindset { left: 10.4%; top: 34%; width: 19%; height: 26%; }
-.zone-branding { left: 50.2%; top: 8%; width: 20%; height: 26%; }
-.zone-vault { left: 29.5%; top: 8%; width: 20.5%; height: 26%; }
-.zone-startup { left: 70.3%; top: 34%; width: 19%; height: 26%; }
+@media (prefers-reduced-motion: reduce) {
+  .map-zone { transition: none; }
+}
+
+/* Hotspots follow the 1536 × 1024 parchment map artwork. */
+.zone-introduction { left: 28.8%; top: 74.0%; width: 44.7%; height: 8.7%; }
+.zone-discipline { left: 6.3%; top: 23.5%; width: 19.7%; height: 17.0%; }
+.zone-relationship { left: 6.3%; top: 40.7%; width: 19.7%; height: 16.8%; }
+.zone-money { left: 6.3%; top: 57.7%; width: 19.7%; height: 16.5%; }
+.zone-mindset { left: 17.8%; top: 4.1%; width: 14.0%; height: 19.0%; }
+.zone-vault { left: 31.8%; top: 4.1%; width: 17.7%; height: 19.0%; }
+.zone-branding { left: 49.5%; top: 4.1%; width: 16.0%; height: 19.0%; }
+.zone-startup { left: 65.5%; top: 4.1%; width: 18.5%; height: 19.0%; }
+.zone-analytical { left: 77.0%; top: 23.5%; width: 16.0%; height: 17.0%; }
+.zone-ai { left: 77.0%; top: 40.7%; width: 16.0%; height: 16.8%; }
+.zone-gig { left: 77.0%; top: 57.7%; width: 16.0%; height: 16.5%; }
 
 .map-directory {
   flex: 0 0 min(300px, 24vw);

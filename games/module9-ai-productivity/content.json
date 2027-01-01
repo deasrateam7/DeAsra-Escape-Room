@@ -23,7 +23,8 @@
           "text": "Cross-check names, dates, quotes, and supporting sources. Combine tech-savviness with healthy data caution."
         }
       ],
-      "directMp4Url": "../../shared-assets/lesson-video.mp4"
+      "vimeoUrl": "https://vimeo.com/76979871",
+      "videoProvider": "vimeo"
     },
     "2": {
       "id": 2,
@@ -48,7 +49,8 @@
           "text": "Over-relying on AI weakens critical thinking and leads to generic, low-quality prototypes."
         }
       ],
-      "directMp4Url": "../../shared-assets/lesson-video.mp4"
+      "vimeoUrl": "https://vimeo.com/76979871",
+      "videoProvider": "vimeo"
     },
     "3": {
       "id": 3,
@@ -73,7 +75,8 @@
           "text": "Verify numbers, names, links, sources, and logical sense before shipping any prototype or report."
         }
       ],
-      "directMp4Url": "../../shared-assets/lesson-video.mp4"
+      "vimeoUrl": "https://vimeo.com/76979871",
+      "videoProvider": "vimeo"
     },
     "4": {
       "id": 4,
@@ -98,7 +101,8 @@
           "text": "You are the creator; AI is your assistant. Think. Prompt. Create. Verify. Launch."
         }
       ],
-      "directMp4Url": "../../shared-assets/lesson-video.mp4"
+      "vimeoUrl": "https://vimeo.com/76979871",
+      "videoProvider": "vimeo"
     }
   },
   "keys": {

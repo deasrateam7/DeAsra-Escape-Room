@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, FileVideo, LockKeyhole } from 'lucide-react';
 import Modal from './Modal.jsx';
 
@@ -103,6 +103,42 @@ export default function KnowledgeBox({
   const lastSavedPercent = useRef(videoState.percent || 0);
   const activityValues = progress.values || {};
   const contentUnlocked = Boolean(videoState.complete);
+  useEffect(() => {
+    const container = videoRef.current;
+    if (!container || !window.Vimeo || !module.video) return undefined;
+    const match = module.video.match(/vimeo\.com\/(\d+)/);
+    const videoId = match ? match[1] : '76979871';
+    const iframe = document.createElement('iframe');
+    iframe.src = 'https://player.vimeo.com/video/' + videoId + '?title=0&byline=0&portrait=0&dnt=1';
+    iframe.title = 'Module 7.' + module.n + ' lesson video';
+    iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+    iframe.allowFullscreen = true;
+    iframe.style.width = '100%'; iframe.style.height = '100%'; iframe.style.border = '0';
+    container.replaceChildren(iframe);
+    const player = new window.Vimeo.Player(iframe);
+    let lastTime = 0; let savedPercent = videoState.percent || 0;
+    player.ready().then(async () => {
+      try {
+        const duration = await player.getDuration();
+        if (videoState.percent > 0 && duration > 0) {
+          const resumeAt = Math.min(duration * videoState.percent / 100, duration - 1);
+          await player.setCurrentTime(resumeAt); lastTime = resumeAt;
+        }
+      } catch (_) {}
+    }).catch(() => { setMediaMissing(true); onVideoProgress({ ...videoState, missing: true }); });
+    player.on('timeupdate', (event) => {
+      const seconds = Number(event.seconds), duration = Number(event.duration);
+      if (!Number.isFinite(seconds) || !Number.isFinite(duration) || duration <= 0) return;
+      if (seconds > lastTime + 2.2) { player.setCurrentTime(lastTime).catch(() => {}); return; }
+      lastTime = seconds;
+      const percent = Math.min(99, Math.floor(seconds / duration * 100));
+      if (percent > savedPercent) { savedPercent = percent; onVideoProgress({ ...videoState, percent }); }
+    });
+    player.on('ended', () => onVideoProgress({ ...videoState, percent: 100, complete: true }));
+    player.on('error', () => { setMediaMissing(true); onVideoProgress({ ...videoState, missing: true }); });
+    return () => { player.destroy().catch(() => {}); };
+  }, [module.video]);
+
   const questions = module.questions || [];
   const questionIndex = progress.index || 0;
   const assessmentComplete = questions.length > 0 && questionIndex >= questions.length;
@@ -172,44 +208,7 @@ export default function KnowledgeBox({
         </div>
       ) : (
         <div className="video-frame">
-          <video
-            ref={videoRef}
-            controls
-            playsInline
-            preload="metadata"
-            src={module.video}
-            onLoadedMetadata={(event) => {
-              const video = event.currentTarget;
-              if (!video.duration || !Number.isFinite(video.duration)) return;
-              const resumeTime = Math.min((videoState.percent || 0) / 100 * video.duration, video.duration - 0.5);
-              video.currentTime = resumeTime;
-              lastVideoTime.current = resumeTime;
-            }}
-            onTimeUpdate={(event) => {
-              const video = event.currentTarget;
-              if (!video.duration || !Number.isFinite(video.duration)) return;
-              if (video.currentTime > lastVideoTime.current + 1.7) {
-                video.currentTime = lastVideoTime.current;
-                return;
-              }
-              lastVideoTime.current = video.currentTime;
-              const percent = Math.min(99, Math.floor(video.currentTime / video.duration * 100));
-              if (percent > lastSavedPercent.current) {
-                lastSavedPercent.current = percent;
-                onVideoProgress({ ...videoState, percent });
-              }
-            }}
-            onSeeking={(event) => {
-              const video = event.currentTarget;
-              if (video.currentTime > lastVideoTime.current + 1.7) video.currentTime = lastVideoTime.current;
-              else lastVideoTime.current = video.currentTime;
-            }}
-            onEnded={() => onVideoProgress({ ...videoState, percent: 100, complete: true })}
-            onError={() => {
-              setMediaMissing(true);
-              onVideoProgress({ ...videoState, missing: true });
-            }}
-          />
+          <div ref={videoRef} aria-label={"Module 7." + module.n + " Vimeo lesson player"} style={{ width: '100%', aspectRatio: '16 / 9', background: '#000' }} />
         </div>
       )}
       <div className="progress-track"><span style={{ width: `${videoState.complete ? 100 : videoState.percent || 0}%` }} /></div>

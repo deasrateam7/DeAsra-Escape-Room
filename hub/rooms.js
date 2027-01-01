@@ -12,7 +12,7 @@
       entry: 'games/module0-intro/index.html',
       signal: 'escape',
       required: true,
-      mapZone: 'room1'
+      mapZone: 'introduction'
     },
     {
       id: 'discipline',
@@ -66,7 +66,7 @@
       entry: 'games/module3-vault/index.html',
       signal: 'escape',
       required: true,
-      mapZone: 'finance'
+      mapZone: 'cashflow'
     },
     {
       id: 'gig-working',
@@ -87,13 +87,22 @@
       mapZone: 'ai-productivity'
     },
     {
+      id: 'startup',
+      name: 'Business Idea Generation',
+      module: 6,
+      entry: 'games/module6-startup/index.html',
+      signal: 'startup',
+      required: true,
+      mapZone: 'startup'
+    },
+    {
       id: 'problem-solving',
       name: 'The Blackwood Investigation',
       module: 7,
       entry: 'games/module7-analytical/index.html',
       signal: 'analytical',
       required: true,
-      mapZone: 'ideas'
+      mapZone: 'analytical'
     }
   ];
 
@@ -101,7 +110,7 @@
     {
       id: 'growth',
       title: 'Career & Personal Growth',
-      image: 'Lobby/assets/doors-growth.png',
+      image: 'Lobby/assets/doors-growth-new.jpg',
       layout: 'three',
       doors: [
         { roomId: 'discipline', label: 'Discipline to Execute' },
@@ -112,7 +121,7 @@
     {
       id: 'future',
       title: 'Future Skills',
-      image: 'Lobby/assets/doors-future.png',
+      image: 'Lobby/assets/doors-future-new.jpg',
       layout: 'three',
       doors: [
         { roomId: 'problem-solving', label: 'Analytical Skills' },
@@ -123,13 +132,13 @@
     {
       id: 'specialized',
       title: 'The Grand Corridor · Specialized Mastery Wing',
-      image: 'Lobby/assets/doors-specialized.png',
+      image: 'Lobby/assets/doors-specialized-new.jpg',
       layout: 'four',
       doors: [
         { roomId: 'mindset', label: 'Mindset Room' },
         { roomId: 'cashflow', label: 'Financial Vault Room' },
         { roomId: 'branding', label: 'Personal Branding Room' },
-        { roomId: 'problem-solving', label: 'Problem Solving and Business Generation' }
+        { roomId: 'startup', label: 'Problem Solving and Business Idea Generation' }
       ]
     }
   ];
@@ -143,7 +152,8 @@
     'gig-working': { action: 'room', roomId: 'gig-working' },
     'ai-productivity': { action: 'room', roomId: 'ai-productivity' },
     relationship: { action: 'room', roomId: 'relationship' },
-    'problem-solving': { action: 'room', roomId: 'problem-solving' }
+    'problem-solving': { action: 'room', roomId: 'problem-solving' },
+    startup: { action: 'room', roomId: 'startup' }
   };
 
   function roomById(id) {

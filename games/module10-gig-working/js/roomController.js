@@ -49,19 +49,19 @@ class RoomController {
     if (timerEl) timerEl.textContent = 'Watch at least 80% to continue.';
     if (progressEl) progressEl.style.width = '0%';
     if (video) {
-      video.pause();
-      video.currentTime = 0;
-      video.src = data.videoUrl;
-      video.ontimeupdate = () => this.updateKnowledgeVideoProgress(video);
-      video.onended = () => this.updateKnowledgeVideoProgress(video);
-      video.onerror = () => {
-        if (timerEl) timerEl.textContent = 'Video unavailable. Check your connection and reload.';
-        if (playBtn) {
-          playBtn.disabled = false;
-          playBtn.textContent = 'Retry Video';
-        }
-      };
-      video.load();
+      if (this.vimeoPlayer) this.vimeoPlayer.destroy().catch(() => {});
+      const match = (data.vimeoUrl || '').match(/vimeo\.com\/(\d+)/);
+      const videoId = match ? match[1] : '76979871';
+      video.src = 'https://player.vimeo.com/video/' + videoId + '?title=0&byline=0&portrait=0&api=1';
+      this.vimeoPlayer = window.Vimeo ? new window.Vimeo.Player(video) : null;
+      if (this.vimeoPlayer) {
+        this.vimeoPlayer.on('timeupdate', (event) => this.updateKnowledgeVideoProgress(event));
+        this.vimeoPlayer.on('ended', (event) => this.updateKnowledgeVideoProgress(event));
+        this.vimeoPlayer.on('error', () => {
+          if (timerEl) timerEl.textContent = 'Video unavailable. Check your connection and reload.';
+          if (playBtn) { playBtn.disabled = false; playBtn.textContent = 'Retry Video'; }
+        });
+      }
     }
 
     document.getElementById('kb-video-view').style.display = 'block';
@@ -82,15 +82,13 @@ class RoomController {
     if (window.app) window.app.openModal('kb-modal');
   }
 
-  updateKnowledgeVideoProgress(video) {
-    const duration = video.duration;
-    if (!Number.isFinite(duration) || duration <= 0) return;
+  updateKnowledgeVideoProgress(event) {
+    const duration = Number(event && event.duration);
+    const currentTime = Number(event && event.seconds);
+    if (!Number.isFinite(duration) || duration <= 0 || !Number.isFinite(currentTime)) return;
 
-    const currentTime = video.currentTime;
     const elapsed = currentTime - this.lastVideoTime;
-    if (!video.paused && elapsed > 0 && elapsed <= 1.5) {
-      this.videoElapsed += elapsed;
-    }
+    if (elapsed > 0 && elapsed <= 2) this.videoElapsed += elapsed;
     this.lastVideoTime = currentTime;
 
     const percent = Math.min(100, Math.round((this.videoElapsed / duration) * 100));
@@ -117,7 +115,8 @@ class RoomController {
 
   closeKnowledgeBox() {
     const video = document.getElementById('kb-lesson-video');
-    if (video) video.pause();
+    if (this.vimeoPlayer) { this.vimeoPlayer.pause().catch(() => {}); this.vimeoPlayer.destroy().catch(() => {}); this.vimeoPlayer = null; }
+    else if (video) video.src = 'about:blank';
     if (window.app) window.app.closeModal('kb-modal');
   }
 
@@ -127,18 +126,18 @@ class RoomController {
 
     const playBtn = document.getElementById('kb-btn-play-video');
     const video = document.getElementById('kb-lesson-video');
-    if (!video || !kb.videoUrl) {
+    if (!video || !kb.vimeoUrl || !this.vimeoPlayer) {
       if (playBtn) playBtn.textContent = 'Video source unavailable';
       return;
     }
 
-    this.lastVideoTime = video.currentTime || 0;
+    this.lastVideoTime = 0;
     if (playBtn) {
       playBtn.disabled = true;
       playBtn.textContent = '▶ PLAYING COMPULSORY VIDEO...';
     }
     if (window.soundEngine) window.soundEngine.playClick();
-    video.play().then(() => {
+    this.vimeoPlayer.play().then(() => {
       if (playBtn) playBtn.textContent = '▶ VIDEO PLAYING';
     }).catch((error) => {
       console.error('Unable to play Gig Working lesson video:', error);
