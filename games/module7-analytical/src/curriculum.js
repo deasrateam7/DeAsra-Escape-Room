@@ -1,4 +1,4 @@
-export const VIDEO_BASE = '/videos';
+export const VIDEO_BASE = 'https://vimeo.com';
 
 const questions71 = [
   ['Why is it compared to a "GPS" to set an intent before researching?', [
@@ -60,45 +60,45 @@ const questions77 = [
 export const modules = [
   {
     id: 'm71', n: 1, roomId: 'library', wall: "The Investigator's Desk", name: "The Investigator's Compass", boxName: "The Investigator's Compass", title: 'The Purpose & Intent', suitcase: 'Case File 01',
-    video: `${VIDEO_BASE}/module-7-1.mp4`, type: 'assessment', questions: questions71,
+    video: `${VIDEO_BASE}/76979871`, type: 'assessment', questions: questions71,
     learningPoints: ['Define the decision or outcome your research must support.', 'Recognise when new information stops changing your understanding.', 'Use a deadline and the 80/20 principle to avoid analysis paralysis.'],
     reviewPrompts: ['What decision should your current research support?', 'What would tell you that you have enough information?', 'What deadline would help you move from research to action?'],
     hint: ['Before collecting more facts, consider what the investigation needs to decide.', 'Examine the marked research papers and the question written beneath them.', 'Use the decision the research supports to judge which information is relevant.'],
   },
   {
     id: 'm72', n: 2, roomId: 'library', wall: 'The Rumour Board', name: 'The Truth Behind the Evidence', boxName: 'The Truth Behind the Evidence', title: 'Information Trust — Data vs. Assumptions', suitcase: 'Case File 02',
-    video: `${VIDEO_BASE}/module-7-2.mp4`, type: 'video',
+    video: `${VIDEO_BASE}/76979871`, type: 'video',
     learningPoints: ['Separate observable facts from assumptions, opinions, and gut feelings.', 'Check a source’s authority, evidence, and motivation.', 'Triangulate important claims with independent sources before acting.'],
     reviewPrompts: ['Which statement in the file is directly verifiable, and which is an assumption?', 'What evidence would confirm or disprove the central claim?', 'What independent source could help verify it?'],
     hint: ['The statements differ in how they can be checked.', 'Compare the witness, the dated record, and each source’s reason for making a claim.', 'Seek primary evidence and independent confirmation before accepting an explanation.'],
   },
   {
     id: 'm73', n: 3, roomId: 'deconstruction', wall: 'The Blueprint Wall', name: "The Engineer's Journal", boxName: "The Engineer's Journal", title: 'Breaking Big Problems into Small Pieces', suitcase: 'Case File 03',
-    video: `${VIDEO_BASE}/module-7-3.mp4`, type: 'activity73',
+    video: `${VIDEO_BASE}/76979871`, type: 'activity73',
     learningPoints: ['Use first-principles thinking to identify what must be true.', 'Break a large problem into smaller, manageable parts.', 'Choose one concrete action that can be completed in about 15 minutes.'],
     hint: ['Start by separating the whole problem from its smallest useful parts.', 'Study the blueprint fragments and identify the basic truths it depends on.', 'Choose one truth, break it into small steps, and name a short action you can take.'],
   },
   {
     id: 'm74', n: 4, roomId: 'gallery', wall: 'The Connection Board', name: 'The Pattern Detective', boxName: 'The Pattern Detective', title: 'Pattern Recognition — Connecting the Dots', suitcase: 'Case File 04',
-    video: `${VIDEO_BASE}/module-7-4.mp4`, type: 'assessment', questions: questions74,
+    video: `${VIDEO_BASE}/76979871`, type: 'assessment', questions: questions74,
     learningPoints: ['Log recurring events so memory does not hide trends.', 'Distinguish isolated noise from repeated signals.', 'Use reliable patterns to prepare for what may happen next.'],
     hint: ['A single report may be noise; repeated observations can change its significance.', 'Compare how often the reports occur and whether they share a related circumstance.', 'Look for a recurring signal with a meaningful connection to the outcome.'],
   },
   {
     id: 'm75', n: 5, roomId: 'strategy', wall: 'The Priority Scale', name: "The Master's Priority Ledger", boxName: "The Master's Priority Ledger", title: 'Categorization & Prioritization', suitcase: 'Case File 05',
-    video: `${VIDEO_BASE}/module-7-5.mp4`, type: 'activity75',
+    video: `${VIDEO_BASE}/76979871`, type: 'activity75',
     learningPoints: ['Group similar tasks before deciding what to do.', 'Prioritise using impact, urgency, and the cost of not acting.', 'Use Must/Should/Could and the two-minute rule to make work manageable.'],
     hint: ['The task list contains different levels of urgency and consequence.', 'Group similar tasks, then compare their impact and the cost of delay.', 'Apply Must/Should/Could, and identify any useful action that takes under two minutes.'],
   },
   {
     id: 'm76', n: 6, roomId: 'saboteur', wall: 'The Chessboard of Failure', name: "The Saboteur's Confession", boxName: "The Saboteur's Confession", title: 'Thinking in Reverse — Inversion Thinking', suitcase: 'Case File 06',
-    video: `${VIDEO_BASE}/module-7-6.mp4`, type: 'activity76',
+    video: `${VIDEO_BASE}/76979871`, type: 'activity76',
     learningPoints: ['Imagine how a plan could fail before committing to it.', 'Use a critic’s perspective to expose assumptions and weak points.', 'Turn each important risk into a practical prevention step.'],
     hint: ['Consider the plan from the perspective of someone trying to make it fail.', 'Inspect the failure-traps board and the weaknesses recorded beside it.', 'For each credible risk, write a specific safeguard that would reduce it.'],
   },
   {
     id: 'm77', n: 7, roomId: 'execution', wall: 'The Experiment Station', name: 'The Final Experiment', boxName: 'The Final Experiment', title: 'Action After Analysis', suitcase: 'Case File 07',
-    video: `${VIDEO_BASE}/module-7-7.mp4`, type: 'assessment', questions: questions77,
+    video: `${VIDEO_BASE}/76979871`, type: 'assessment', questions: questions77,
     learningPoints: ['Let analysis lead to a concrete next step.', 'Use small experiments to replace predictions with real-world evidence.', 'Collect feedback and update the next decision.'],
     hint: ['The case calls for movement, not an endless search for certainty.', 'Inspect the final papers for the step that produces new evidence.', 'Choose a small experiment, observe its feedback, and use that information to revise your next move.'],
   },
