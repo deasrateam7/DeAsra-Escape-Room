@@ -101,7 +101,7 @@
     {
       id: 'growth',
       title: 'Career & Personal Growth',
-      image: 'Lobby/assets/doors-growth.png',
+      image: 'Lobby/assets/doors-growth-new.jpg',
       layout: 'three',
       doors: [
         { roomId: 'discipline', label: 'Discipline to Execute' },
@@ -112,7 +112,7 @@
     {
       id: 'future',
       title: 'Future Skills',
-      image: 'Lobby/assets/doors-future.png',
+      image: 'Lobby/assets/doors-future-new.jpg',
       layout: 'three',
       doors: [
         { roomId: 'problem-solving', label: 'Analytical Skills' },
@@ -123,7 +123,7 @@
     {
       id: 'specialized',
       title: 'The Grand Corridor · Specialized Mastery Wing',
-      image: 'Lobby/assets/doors-specialized.png',
+      image: 'Lobby/assets/doors-specialized-new.jpg',
       layout: 'four',
       doors: [
         { roomId: 'mindset', label: 'Mindset Room' },
