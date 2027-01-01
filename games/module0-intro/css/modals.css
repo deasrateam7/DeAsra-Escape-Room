@@ -1597,20 +1597,34 @@
   filter: contrast(1.04) brightness(1.02) saturate(1.06);
 }
 
-/* Top Avatar Tag */
+/* Dynamic selected-avatar badge in the intro lobby */
 .lobby-top-avatar-tag {
   position: absolute;
   top: 3.2%;
   right: 4.8%;
+  min-width: 190px;
+  min-height: 38px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  background: rgba(18, 12, 8, 0.96);
+  border: 1px solid rgba(229, 185, 88, 0.82);
+  border-radius: 7px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.72), inset 0 0 10px rgba(229, 185, 88, 0.08);
   font-family: var(--font-serif, 'Cinzel', serif);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  color: #e5b958;
-  letter-spacing: 1.5px;
-  text-shadow: 0 0 8px rgba(229, 185, 88, 0.6);
+  color: #f0cc79;
+  letter-spacing: 1.4px;
+  line-height: 1.2;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
   pointer-events: none;
-  z-index: 10;
+  z-index: 20;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 /* Room 1 Door Clickable Hotspot */
@@ -1852,5 +1866,5 @@
 }
 
 .lobby-top-avatar-tag {
-  display: block !important;
+  display: inline-flex !important;
 }
